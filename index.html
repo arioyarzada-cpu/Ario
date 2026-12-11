@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Ario - دورهمی</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,sans-serif;
+ background:#f4f7fc;
+ color:#24334a;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ min-height:100vh;
+ padding:20px
+}
+.card{
+ width:100%;
+ max-width:400px;
+ background:white;
+ padding:30px 24px;
+ border-radius:25px;
+ box-shadow:0 10px 35px #dce5f2
+}
+.logo{
+ width:75px;height:75px;
+ border-radius:24px;
+ background:#2878ed;
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:35px;
+ margin:auto
+}
+h1{text-align:center;color:#2878ed}
+p{text-align:center;color:#718096;line-height:2}
+label{display:block;margin:18px 0 8px}
+input{
+ width:100%;
+ padding:15px;
+ border:1px solid #dce3ed;
+ border-radius:12px;
+ font-size:16px;
+ direction:ltr;
+ text-align:left
+}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:12px;
+ background:#2878ed;
+ color:white;
+ font-size:17px;
+ margin-top:18px
+}
+#message{
+ text-align:center;
+ font-size:13px;
+ color:#2878ed;
+ margin-top:15px
+}
+.footer{text-align:center;font-size:12px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="logo">A</div>
+ <h1>به Ario خوش آمدید</h1>
+ <p>با دوستانت نزدیک‌تر باش؛
+ حتی از راه دور ❤️</p>
+
+ <label>ایمیل شما</label>
+ <input id="email" type="email"
+ placeholder="example@email.com">
+
+ <label>رمز عبور</label>
+ <input id="password" type="password"
+ placeholder="رمز عبور">
+
+ <button onclick="login()">ورود به دورهمی</button>
+ <button onclick="register()"
+ style="background:#eaf1ff;color:#2878ed">
+ ایجاد حساب کاربری
+ </button>
+
+ <div id="message"></div>
+ <div class="footer">Ario © 2026</div>
+</div>
+
+<script>
+function login(){
+ document.getElementById("message").innerText =
+ "برای ورود، ابتدا سرویس حساب کاربری باید فعال شود.";
+}
+function register(){
+ document.getElementById("message").innerText =
+ "ثبت‌نام به‌زودی با اتصال امن فعال می‌شود.";
+}
+</script>
+</body>
+</html>
