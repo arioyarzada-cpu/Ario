@@ -262,13 +262,13 @@ async function stopCall(updateRemote=false){
  candidateUnsubs.forEach(fn=>{try{fn()}catch(e){}});
  candidateUnsubs=[];
  if(updateRemote && oldCallId){
-  try{await updateDoc(doc(db,"calls",oldCallId),{status:"ended",endedAt:serverTimestamp()})}catch(e){console.warn(e)}
+  try{await updateDoc(doc(db,"calls",oldCallId),{status:"ended",endedAt:serverTimestamp()})}catch(e){console.warn("پایان تماس در فایربیس:",e)}
  }
  if(pc){pc.ontrack=null;pc.onicecandidate=null;pc.close();pc=null}
  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
  $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;$("remoteAudio").srcObject=null;
  $("callBox").classList.add("hidden");$("hangup").classList.add("hidden");
- activeCallId=null;incomingData=null;callStarting=false;
+ activeCallId=null;incomingData=null;
 }
 
 async function beginCall(video){
@@ -283,24 +283,22 @@ async function beginCall(video){
  try{
   await stopCall();
   callStarting=true;
-  localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:video});
+  localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!video});
   pc=new RTCPeerConnection(rtcConfig);
-  localStream.getTracks().forEach(track=>pc.addTrack(track,localStream));
+  const thisPc=pc;
+  localStream.getTracks().forEach(track=>thisPc.addTrack(track,localStream));
   $("localVideo").srcObject=video?localStream:null;
-  pc.ontrack=async e=>{
+  thisPc.ontrack=async e=>{
    const stream=e.streams[0];
-   if(video){$("remoteVideo").srcObject=stream;try{await $("remoteVideo").play()}catch(err){}}
-   else{$("remoteAudio").srcObject=stream;try{await $("remoteAudio").play()}catch(err){}}
+   if(video){$("remoteVideo").srcObject=stream;try{await $("remoteVideo").play()}catch(err){say("callStatus","برای شنیدن/دیدن تماس، پخش رسانه را لمس کنید.")}}
+   else{$("remoteAudio").srcObject=stream;try{await $("remoteAudio").play()}catch(err){say("callStatus","برای شنیدن صدا، صفحه را لمس کنید.")}}
   };
 
-  const callRef=doc(collection(db,"calls"));activeCallId=callRef.id;
-  const callerCandidates=collection(db,"calls",activeCallId,"callerCandidates");
-  pc.onicecandidate=e=>{
-   if(e.candidate)addDoc(callerCandidates,e.candidate.toJSON()).catch(err=>console.error("ICE caller:",err));
-  };
+  const callRef=doc(collection(db,"calls"));
+  activeCallId=callRef.id;
+  const offer=await thisPc.createOffer();
 
-  const offer=await pc.createOffer();
-  await pc.setLocalDescription(offer);
+  // اصلاح اصلی: سند تماس باید پیش از تولید ICE candidate در Firestore وجود داشته باشد.
   await setDoc(callRef,{
    callerId:user.uid,calleeId:activeFriend.uid,
    callerName:profile.displayName||"کاربر آریو",
@@ -309,23 +307,34 @@ async function beginCall(video){
    createdAt:serverTimestamp()
   });
 
+  thisPc.onicecandidate=e=>{
+   if(e.candidate){
+    addDoc(collection(db,"calls",callRef.id,"callerCandidates"),e.candidate.toJSON())
+     .catch(err=>{console.error("ICE caller:",err);say("callStatus","ذخیره اطلاعات اتصال ناموفق بود: "+err.message)});
+   }
+  };
+
+  await thisPc.setLocalDescription(offer);
+
   let pendingRemote=[];
-  candidateUnsubs.push(onSnapshot(collection(db,"calls",activeCallId,"calleeCandidates"),snap=>{
+  let settingRemote=false;
+  candidateUnsubs.push(onSnapshot(collection(db,"calls",callRef.id,"calleeCandidates"),snap=>{
    snap.docChanges().forEach(change=>{
-    if(change.type!=="added"||!pc)return;
+    if(change.type!=="added"||!pc||pc!==thisPc)return;
     const candidate=new RTCIceCandidate(change.doc.data());
-    if(pc.remoteDescription)pc.addIceCandidate(candidate).catch(console.error);
+    if(thisPc.remoteDescription)thisPc.addIceCandidate(candidate).catch(err=>console.error("افزودن ICE طرف مقابل:",err));
     else pendingRemote.push(candidate);
    });
-  },err=>say("callStatus","خطای دریافت اتصال: "+err.message)));
+  },err=>say("callStatus","خطای دریافت اطلاعات اتصال: "+err.message)));
 
   callUnsub=onSnapshot(callRef,async snap=>{
-   if(!snap.exists())return;
+   if(!snap.exists()||!pc||pc!==thisPc)return;
    const data=snap.data();
-   if(data.answer && pc && !pc.currentRemoteDescription){
+   if(data.answer && !thisPc.currentRemoteDescription && !settingRemote){
+    settingRemote=true;
     try{
-     await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
-     for(const candidate of pendingRemote)await pc.addIceCandidate(candidate);
+     await thisPc.setRemoteDescription(new RTCSessionDescription(data.answer));
+     for(const candidate of pendingRemote)await thisPc.addIceCandidate(candidate);
      pendingRemote=[];
      say("callStatus","پاسخ دریافت شد؛ در حال اتصال…");
     }catch(err){console.error(err);say("callStatus","خطا در اتصال پاسخ: "+err.message)}
@@ -339,7 +348,7 @@ async function beginCall(video){
   $("callBox").classList.remove("hidden");$("hangup").classList.remove("hidden");
   say("callStatus","در حال زنگ زدن به دوست شما…");
  }catch(err){
-  console.error(err);
+  console.error("شروع تماس:",err);
   say("chatStatus","شروع تماس ناموفق بود: "+(err.message||err));
   await stopCall(false);
  }finally{
@@ -375,29 +384,32 @@ $("answerCall").onclick=async()=>{
   activeCallId=id;
   localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!data.video});
   pc=new RTCPeerConnection(rtcConfig);
-  localStream.getTracks().forEach(track=>pc.addTrack(track,localStream));
+  const thisPc=pc;
+  localStream.getTracks().forEach(track=>thisPc.addTrack(track,localStream));
   $("localVideo").srcObject=data.video?localStream:null;
-  pc.ontrack=async e=>{
+  thisPc.ontrack=async e=>{
    const stream=e.streams[0];
-   if(data.video){$("remoteVideo").srcObject=stream;try{await $("remoteVideo").play()}catch(err){}}
-   else{$("remoteAudio").srcObject=stream;try{await $("remoteAudio").play()}catch(err){}}
+   if(data.video){$("remoteVideo").srcObject=stream;try{await $("remoteVideo").play()}catch(err){say("callStatus","برای پخش ویدیو صفحه را لمس کنید.")}}
+   else{$("remoteAudio").srcObject=stream;try{await $("remoteAudio").play()}catch(err){say("callStatus","برای شنیدن صدا صفحه را لمس کنید.")}}
   };
 
-  const calleeCandidates=collection(db,"calls",id,"calleeCandidates");
-  pc.onicecandidate=e=>{
-   if(e.candidate)addDoc(calleeCandidates,e.candidate.toJSON()).catch(err=>console.error("ICE callee:",err));
+  thisPc.onicecandidate=e=>{
+   if(e.candidate){
+    addDoc(collection(db,"calls",id,"calleeCandidates"),e.candidate.toJSON())
+     .catch(err=>{console.error("ICE callee:",err);say("callStatus","ذخیره اطلاعات اتصال ناموفق بود: "+err.message)});
+   }
   };
 
-  await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
-  const answer=await pc.createAnswer();
-  await pc.setLocalDescription(answer);
+  await thisPc.setRemoteDescription(new RTCSessionDescription(data.offer));
+  const answer=await thisPc.createAnswer();
+  await thisPc.setLocalDescription(answer);
 
   let pendingRemote=[];
   candidateUnsubs.push(onSnapshot(collection(db,"calls",id,"callerCandidates"),snap=>{
    snap.docChanges().forEach(change=>{
-    if(change.type!=="added"||!pc)return;
+    if(change.type!=="added"||!pc||pc!==thisPc)return;
     const candidate=new RTCIceCandidate(change.doc.data());
-    if(pc.remoteDescription)pc.addIceCandidate(candidate).catch(console.error);
+    if(thisPc.remoteDescription)thisPc.addIceCandidate(candidate).catch(console.error);
     else pendingRemote.push(candidate);
    });
   },err=>say("callStatus","خطای دریافت اتصال تماس‌گیرنده: "+err.message)));
@@ -409,19 +421,19 @@ $("answerCall").onclick=async()=>{
   });
 
   callUnsub=onSnapshot(doc(db,"calls",id),snap=>{
-   if(!snap.exists())return;
+   if(!snap.exists()||!pc||pc!==thisPc)return;
    if(["ended","rejected","missed"].includes(snap.data().status)){
     say("callStatus","تماس پایان یافت.");
     stopCall(false);
    }
-  });
+  },err=>say("callStatus","خطای وضعیت تماس: "+err.message));
 
   $("incomingCall").classList.add("hidden");
   $("callBox").classList.remove("hidden");
   $("hangup").classList.remove("hidden");
   say("callStatus","تماس پاسخ داده شد؛ در حال اتصال…");
  }catch(err){
-  console.error(err);
+  console.error("پاسخ تماس:",err);
   say("chatStatus","پاسخ به تماس ناموفق بود: "+(err.message||err));
   await stopCall(false);
  }finally{$("answerCall").disabled=false}
