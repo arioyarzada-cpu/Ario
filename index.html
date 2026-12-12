@@ -18,7 +18,7 @@ input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;backgr
 .btn{border:0;border-radius:10px;padding:10px 13px;cursor:pointer;font-weight:bold}.btn:disabled{opacity:.55;cursor:not-allowed}.primary{background:#4338ca;color:white}.light{background:#eef2ff;color:#3730a3}.danger{background:#fff1f2;color:#be123c}.wide{width:100%;margin-top:8px}
 .section-title{font-size:17px;margin:0 0 12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#eef2ff;color:#3730a3}.tab.active{background:#4338ca;color:white}
 .row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:13px}.item:last-child{border-bottom:0}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{font-size:12px;padding:8px}
-.chat{padding:0;min-height:570px;display:flex;flex-direction:column;overflow:hidden}.chathead{padding:16px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;align-items:center}.chathead h2{margin:0;font-size:17px}.messages{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:280px;max-height:430px;overflow:auto}.msg{max-width:84%;background:#f1f5f9;border-radius:13px 13px 4px 13px;padding:9px 11px;align-self:flex-start;overflow-wrap:anywhere;line-height:1.7}.msg.mine{align-self:flex-end;background:#e0e7ff;border-radius:13px 13px 13px 4px}.who{font-size:11px;color:#4338ca;font-weight:bold}.when{font-size:10px;color:#64748b;margin-top:3px}.composer{padding:12px;border-top:1px solid #e2e8f0;display:flex;gap:8px}.composer input{flex:1;min-width:0}.status{font-size:11px;color:#64748b;padding:0 15px 10px;line-height:1.8}.empty{text-align:center;color:#64748b;font-size:13px;margin:auto;line-height:2}.hidden{display:none!important}.authwrap{max-width:430px;margin:35px auto;padding:0 14px}.authbox{background:#fff;border-radius:18px;padding:22px;border:1px solid #e2e8f0}.authbox h2{margin-top:0}.authswitch{display:flex;gap:8px;margin-bottom:12px}.callbox{padding:12px;background:#f8fafc;border-radius:12px;margin-top:12px}.callbox video{width:100%;max-height:220px;background:#0f172a;border-radius:10px;margin-top:8px}.small{font-size:11px;color:#64748b;line-height:1.8}
+.chat{padding:0;min-height:570px;display:flex;flex-direction:column;overflow:hidden}.chathead{padding:16px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;align-items:center}.chathead h2{margin:0;font-size:17px}.messages{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:280px;max-height:430px;overflow:auto}.msg{max-width:84%;background:#f1f5f9;border-radius:13px 13px 4px 13px;padding:9px 11px;align-self:flex-start;overflow-wrap:anywhere;line-height:1.7}.msg.mine{align-self:flex-end;background:#e0e7ff;border-radius:13px 13px 13px 4px}.who{font-size:11px;color:#4338ca;font-weight:bold}.when{font-size:10px;color:#64748b;margin-top:3px}.composer{padding:12px;border-top:1px solid #e2e8f0;display:flex;gap:8px}.composer input{flex:1;min-width:0}.status{font-size:11px;color:#64748b;padding:0 15px 10px;line-height:1.8}.empty{text-align:center;color:#64748b;font-size:13px;margin:auto;line-height:2}.hidden{display:none!important}.authwrap{max-width:430px;margin:35px auto;padding:0 14px}.authbox{background:#fff;border-radius:18px;padding:22px;border:1px solid #e2e8f0}.authbox h2{margin-top:0}.authswitch{display:flex;gap:8px;margin-bottom:12px}.callbox{padding:12px;background:#f8fafc;border-radius:12px;margin-top:12px}.call-actions{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:16px}.call-circle{width:62px;height:62px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 5px 14px #0f172a24;transition:transform .15s,filter .15s}.call-circle:active{transform:scale(.94)}.call-circle:disabled{opacity:.55;cursor:not-allowed}.call-answer{background:#16a34a}.call-decline{background:#e11d48}.call-circle-label{font-size:11px;color:#475569;text-align:center;margin-top:5px}.call-action-item{display:flex;flex-direction:column;align-items:center}.callbox video{width:100%;max-height:220px;background:#0f172a;border-radius:10px;margin-top:8px}.small{font-size:11px;color:#64748b;line-height:1.8}
 @media(max-width:720px){.layout{grid-template-columns:1fr;margin:12px auto}.profile{position:static}.chat{min-height:62vh}.messages{max-height:45vh}.top{padding:14px}.profile .avatar{margin-left:auto;margin-right:auto}}
 </style>
 </head>
@@ -61,7 +61,7 @@ input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;backgr
   <form id="chatForm" class="composer"><input id="chatInput" maxlength="2000" placeholder="پیام خصوصی بنویسید…" autocomplete="off" disabled required><button id="sendBtn" class="btn primary" disabled>ارسال</button></form>
   <div class="panel" style="border:0;border-radius:0;border-top:1px solid #e2e8f0;box-shadow:none">
    <div class="row"><button id="voiceCall" class="btn light" disabled>📞 تماس صوتی</button><button id="videoCall" class="btn light" disabled>🎥 تماس تصویری</button><button id="hangup" class="btn danger hidden">پایان تماس</button></div>
-   <div id="incomingCall" class="callbox hidden"><div id="incomingText">تماس ورودی</div><div class="row"><button id="answerCall" class="btn primary">پاسخ</button><button id="declineCall" class="btn danger">رد تماس</button></div></div>
+   <div id="incomingCall" class="callbox hidden"><div id="incomingText" style="text-align:center;font-weight:bold">تماس ورودی</div><div class="call-actions"><div class="call-action-item"><button id="answerCall" class="call-circle call-answer" type="button" aria-label="پاسخ به تماس" title="پاسخ به تماس">📞</button><div class="call-circle-label">پاسخ</div></div><div class="call-action-item"><button id="declineCall" class="call-circle call-decline" type="button" aria-label="رد تماس" title="رد تماس">✕</button><div class="call-circle-label">رد تماس</div></div></div></div>
    <div id="callBox" class="callbox hidden"><div id="callStatus" class="small"></div><audio id="remoteAudio" autoplay playsinline></audio><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video></div>
   </div>
  </section>
@@ -78,6 +78,56 @@ const $=id=>document.getElementById(id);
 let user=null,profile={},activeFriend=null,activeChatId=null,stopFns=[],stopChat=null,authMode="login";
 let pc=null,localStream=null,activeCallId=null,callUnsub=null,candidateUnsubs=[],incomingUnsub=null,incomingData=null;
 let callStarting=false;
+let callAudioContext=null,callToneTimer=null,callToneNodes=[];
+
+// زنگ ورودی و صدای انتظار تماس با Web Audio؛ بدون فایل صوتی خارجی
+async function startCallTone(kind){
+ stopCallTone();
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!callAudioContext)callAudioContext=new AudioContextClass();
+  if(callAudioContext.state!="running")await callAudioContext.resume();
+  const ctx=callAudioContext;
+  const playBeep=(frequency,start,duration,volume)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type="sine";osc.frequency.value=frequency;
+   gain.gain.setValueAtTime(0, start);
+   gain.gain.linearRampToValueAtTime(volume,start+0.035);
+   gain.gain.setValueAtTime(volume,start+duration-0.04);
+   gain.gain.linearRampToValueAtTime(0,start+duration);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(start);osc.stop(start+duration+0.02);
+   callToneNodes.push(osc);
+   osc.onended=()=>{try{osc.disconnect();gain.disconnect()}catch(e){}};
+  };
+  const ring=()=>{
+   if(!callAudioContext||ctx.state!="running")return;
+   const now=ctx.currentTime;
+   if(kind==="incoming"){
+    playBeep(880,now,0.42,0.13);playBeep(660,now+0.52,0.42,0.13);
+   }else{
+    playBeep(440,now,0.85,0.10);playBeep(440,now+1.05,0.85,0.10);
+   }
+  };
+  ring();
+  callToneTimer=window.setInterval(ring,kind==="incoming"?1900:3000);
+ }catch(err){console.warn("پخش زنگ تماس ممکن نشد:",err)}
+}
+function stopCallTone(){
+ if(callToneTimer){clearInterval(callToneTimer);callToneTimer=null}
+ callToneNodes.forEach(node=>{try{node.stop()}catch(e){}});callToneNodes=[];
+}
+// با اولین لمس کاربر، صدای مرورگر برای زنگ‌های بعدی آماده می‌شود.
+document.addEventListener("pointerdown",()=>{
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(AudioContextClass){
+   if(!callAudioContext)callAudioContext=new AudioContextClass();
+   if(callAudioContext.state!=="running")callAudioContext.resume().catch(()=>{});
+  }
+ }catch(e){}
+},{passive:true});
 
 function say(id,msg){$(id).textContent=msg}
 function cleanUsername(v){return v.trim().toLowerCase().replace(/^@/,"")}
@@ -257,6 +307,7 @@ const rtcConfig={
 };
 
 async function stopCall(updateRemote=false){
+ stopCallTone();
  const oldCallId=activeCallId;
  if(callUnsub){callUnsub();callUnsub=null}
  candidateUnsubs.forEach(fn=>{try{fn()}catch(e){}});
@@ -336,6 +387,7 @@ async function beginCall(video){
      await thisPc.setRemoteDescription(new RTCSessionDescription(data.answer));
      for(const candidate of pendingRemote)await thisPc.addIceCandidate(candidate);
      pendingRemote=[];
+     stopCallTone();
      say("callStatus","پاسخ دریافت شد؛ در حال اتصال…");
     }catch(err){console.error(err);say("callStatus","خطا در اتصال پاسخ: "+err.message)}
    }
@@ -347,6 +399,7 @@ async function beginCall(video){
 
   $("callBox").classList.remove("hidden");$("hangup").classList.remove("hidden");
   say("callStatus","در حال زنگ زدن به دوست شما…");
+  startCallTone("outgoing");
  }catch(err){
   console.error("شروع تماس:",err);
   say("chatStatus","شروع تماس ناموفق بود: "+(err.message||err));
@@ -366,11 +419,16 @@ async function listenIncoming(){
  const incomingQuery=query(collection(db,"calls"),where("calleeId","==",user.uid),where("status","==","ringing"));
  incomingUnsub=onSnapshot(incomingQuery,snap=>{
   const callDoc=snap.docs.find(d=>d.data().callerId!==user.uid);
-  if(!callDoc)return;
+  if(!callDoc){
+   if(incomingData){incomingData=null;$("incomingCall").classList.add("hidden");stopCallTone()}
+   return;
+  }
   if(activeCallId===callDoc.id)return;
+  const isNewIncoming=!incomingData||incomingData.id!==callDoc.id;
   incomingData={id:callDoc.id,...callDoc.data()};
   $("incomingText").textContent="تماس "+(incomingData.video?"تصویری":"صوتی")+" ورودی از "+(incomingData.callerName||"دوست آریو");
   $("incomingCall").classList.remove("hidden");
+  if(isNewIncoming)startCallTone("incoming");
  },err=>{console.error(err);say("chatStatus","دریافت تماس ورودی ناموفق بود: "+err.message)});
 }
 
@@ -440,6 +498,7 @@ $("answerCall").onclick=async()=>{
 };
 
 $("declineCall").onclick=async()=>{
+ stopCallTone();
  if(incomingData){
   try{await updateDoc(doc(db,"calls",incomingData.id),{status:"rejected",endedAt:serverTimestamp()})}
   catch(err){say("chatStatus","رد تماس انجام نشد: "+err.message)}
