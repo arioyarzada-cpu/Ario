@@ -1,638 +1,214 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172554">
 <title>Ario | دورهمی دوستان</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f5ff;color:#172033;font-family:Tahoma,Arial,sans-serif}
-button,input{font:inherit}
-.top{background:linear-gradient(120deg,#312e81,#2563eb);color:white;padding:18px max(16px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand h1{margin:0;font-size:26px}
-.brand p{margin:5px 0 0;font-size:12px;opacity:.85}
-.layout{max-width:1050px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:270px 1fr;gap:18px}
-.panel{background:white;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 8px 26px #1e3a8a0d}
-.profile{padding:18px;height:max-content;position:sticky;top:15px}
-.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#e0e7ff;color:#3730a3;font-size:27px;font-weight:bold;border:3px solid #c7d2fe}
-.profile h2{text-align:center;font-size:18px;margin:0 0 5px}
-.muted{color:#64748b;font-size:12px;overflow-wrap:anywhere;text-align:center}
-.field{margin-top:15px}
-.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
-input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;background:white;outline:none}
-input:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f122}
-.btn{border:0;border-radius:10px;padding:11px 14px;cursor:pointer;font-weight:bold}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.primary{background:#4338ca;color:white}
-.light{background:#eef2ff;color:#3730a3}
-.logout{width:100%;margin-top:16px;background:#fff1f2;color:#be123c}
-.chat{min-height:590px;display:flex;flex-direction:column;overflow:hidden}
-.chat-head{padding:18px 20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.chat-head h2{margin:0;font-size:18px}
-.online{font-size:12px;color:#15803d}
-.notice{margin:14px 18px 0;background:#eff6ff;color:#1e40af;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.8}
-.messages{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:300px;max-height:430px;overflow:auto}
-.msg{max-width:82%;background:#f1f5f9;border-radius:14px 14px 4px 14px;padding:10px 12px;align-self:flex-start;line-height:1.7;overflow-wrap:anywhere}
-.msg.mine{align-self:flex-end;background:#e0e7ff;border-radius:14px 14px 14px 4px}
-.msg .who{font-size:11px;color:#4338ca;font-weight:bold;margin-bottom:3px}
-.msg .when{font-size:10px;color:#64748b;margin-top:4px}
-.empty{text-align:center;color:#64748b;font-size:13px;margin:auto;line-height:2}
-.composer{padding:14px;border-top:1px solid #e2e8f0;display:flex;gap:8px}
-.composer input{flex:1;min-width:0}
-.composer button{min-width:82px}
-#status{padding:0 18px 12px;color:#64748b;font-size:11px;line-height:1.8}
-.hidden{display:none!important}
-.friends-panel{grid-column:1/-1;padding:18px}
-.friends-panel h2{margin:0 0 12px;font-size:18px}
-.friends-panel h3{font-size:15px;margin:20px 0 10px}
-.friend-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #e2e8f0;font-size:13px}
-.friend-item:last-child{border-bottom:0}
-.friend-info{overflow-wrap:anywhere}
-.friend-actions{display:flex;gap:6px;flex-wrap:wrap}
-.friend-actions button{padding:8px 10px;font-size:12px}
-.small-note{font-size:11px;color:#64748b;line-height:1.8;margin-top:7px}
-#friendsStatus{font-size:12px;color:#64748b;margin-top:10px;line-height:1.8}
-@media(max-width:700px){
- .layout{grid-template-columns:1fr;margin:12px auto}
- .profile{position:static;display:grid;grid-template-columns:65px 1fr;align-items:center;gap:0 12px;padding:13px}
- .avatar{width:56px;height:56px;grid-row:span 2;margin:0}
- .profile h2,.profile .muted{text-align:right}
- .profile .field{grid-column:1/-1;margin-top:12px}
- .profile .logout{grid-column:1/-1;margin-top:10px}
- .chat{min-height:65vh}
- .messages{max-height:48vh}
- .top{padding:15px}
- .friends-panel{grid-column:auto}
-}
+*{box-sizing:border-box}body{margin:0;background:#f1f5ff;color:#172033;font-family:Tahoma,Arial,sans-serif}button,input{font:inherit}
+.top{background:linear-gradient(120deg,#312e81,#2563eb);color:#fff;padding:17px max(16px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center}
+.brand h1{margin:0;font-size:25px}.brand p{margin:5px 0 0;font-size:12px}
+.layout{max-width:1050px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:270px 1fr;gap:16px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:17px;box-shadow:0 8px 26px #1e3a8a0d;padding:17px}
+.profile{height:max-content;position:sticky;top:12px}.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;background:#e0e7ff;color:#3730a3;font-size:25px;font-weight:bold;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+.profile h2{text-align:center;font-size:17px;margin:0 0 5px}.muted,.note{color:#64748b;font-size:12px;line-height:1.8}
+.field{margin-top:13px}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
+input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;outline:none}input:focus{border-color:#6366f1}
+.btn{border:0;border-radius:10px;padding:10px 13px;cursor:pointer;font-weight:bold}.btn:disabled{opacity:.55;cursor:not-allowed}.primary{background:#4338ca;color:white}.light{background:#eef2ff;color:#3730a3}.danger{background:#fff1f2;color:#be123c}.wide{width:100%;margin-top:8px}
+.section-title{font-size:17px;margin:0 0 12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#eef2ff;color:#3730a3}.tab.active{background:#4338ca;color:white}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:13px}.item:last-child{border-bottom:0}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{font-size:12px;padding:8px}
+.chat{padding:0;min-height:570px;display:flex;flex-direction:column;overflow:hidden}.chathead{padding:16px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;align-items:center}.chathead h2{margin:0;font-size:17px}.messages{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:280px;max-height:430px;overflow:auto}.msg{max-width:84%;background:#f1f5f9;border-radius:13px 13px 4px 13px;padding:9px 11px;align-self:flex-start;overflow-wrap:anywhere;line-height:1.7}.msg.mine{align-self:flex-end;background:#e0e7ff;border-radius:13px 13px 13px 4px}.who{font-size:11px;color:#4338ca;font-weight:bold}.when{font-size:10px;color:#64748b;margin-top:3px}.composer{padding:12px;border-top:1px solid #e2e8f0;display:flex;gap:8px}.composer input{flex:1;min-width:0}.status{font-size:11px;color:#64748b;padding:0 15px 10px;line-height:1.8}.empty{text-align:center;color:#64748b;font-size:13px;margin:auto;line-height:2}.hidden{display:none!important}.authwrap{max-width:430px;margin:35px auto;padding:0 14px}.authbox{background:#fff;border-radius:18px;padding:22px;border:1px solid #e2e8f0}.authbox h2{margin-top:0}.authswitch{display:flex;gap:8px;margin-bottom:12px}.callbox{padding:12px;background:#f8fafc;border-radius:12px;margin-top:12px}.callbox video{width:100%;max-height:220px;background:#0f172a;border-radius:10px;margin-top:8px}.small{font-size:11px;color:#64748b;line-height:1.8}
+@media(max-width:720px){.layout{grid-template-columns:1fr;margin:12px auto}.profile{position:static}.chat{min-height:62vh}.messages{max-height:45vh}.top{padding:14px}.profile .avatar{margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
+<header class="top"><div class="brand"><h1>Ario</h1><p>دورهمی دوستان؛ جایی برای گفتگو</p></div><span>🌿 خوش آمدید</span></header>
 
-<header class="top">
-  <div class="brand">
-    <h1>Ario</h1>
-    <p>دورهمی دوستان؛ جایی برای گفتگو</p>
+<section id="authView" class="authwrap">
+ <div class="authbox">
+  <h2>ورود به آریو</h2>
+  <div class="authswitch"><button id="showLogin" class="btn primary">ورود</button><button id="showRegister" class="btn light">ثبت‌نام</button></div>
+  <div id="registerNameWrap" class="field hidden"><label>نام نمایشی</label><input id="registerName" maxlength="35" placeholder="نام شما"></div>
+  <div class="field"><label>ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+  <div class="field"><label>رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="حداقل ۶ نویسه"></div>
+  <button id="authSubmit" class="btn primary wide">ورود</button>
+  <button id="resetPassword" class="btn light wide">فراموشی رمز عبور</button>
+  <div id="authStatus" class="small" role="status"></div>
+ </div>
+</section>
+
+<main id="appView" class="layout hidden">
+ <aside class="panel profile">
+  <div class="avatar" id="avatar">A</div><h2 id="profileName">دوست آریو</h2><div class="muted" id="profileEmail"></div>
+  <div class="field"><label>نام نمایشی</label><input id="nameInput" maxlength="35"><button id="saveName" class="btn light wide">ذخیره نام</button></div>
+  <div class="field"><label>عکس پروفایل</label><input id="avatarFile" type="file" accept="image/*"><div class="small">عکس کوچک‌شده در پروفایل ذخیره می‌شود.</div></div>
+  <button id="logoutBtn" class="btn danger wide">خروج از حساب</button>
+ </aside>
+
+ <section class="panel">
+  <h2 class="section-title">👥 دوستان</h2>
+  <div class="field"><label>نام کاربری من</label><div class="row"><input id="usernameInput" maxlength="20" placeholder="مثلاً karim_123"><button id="saveUsername" class="btn primary">ذخیره</button></div><div class="small">۳ تا ۲۰ نویسه؛ حروف انگلیسی، عدد و زیرخط. نام کاربری بعداً قابل تغییر است.</div></div>
+  <div class="field"><label>جستجوی دوست</label><div class="row"><input id="searchUsername" maxlength="20" placeholder="نام کاربری دوست"><button id="searchFriend" class="btn light">جستجو</button></div><div id="searchResult" class="small"></div></div>
+  <h3>درخواست‌های دریافتی</h3><div id="friendRequests" class="small">در حال بارگذاری…</div>
+  <h3>فهرست دوستان</h3><div id="friendsList" class="small">در حال بارگذاری…</div>
+ </section>
+
+ <section class="panel chat">
+  <div class="chathead"><h2 id="chatTitle">💬 پیام خصوصی</h2><span id="chatPeer" class="small">یک دوست انتخاب کنید</span></div>
+  <div id="messages" class="messages"><div class="empty">برای شروع گفتگو، یکی از دوستان را انتخاب کنید.</div></div>
+  <div class="status" id="chatStatus"></div>
+  <form id="chatForm" class="composer"><input id="chatInput" maxlength="2000" placeholder="پیام خصوصی بنویسید…" autocomplete="off" disabled required><button id="sendBtn" class="btn primary" disabled>ارسال</button></form>
+  <div class="panel" style="border:0;border-radius:0;border-top:1px solid #e2e8f0;box-shadow:none">
+   <div class="row"><button id="voiceCall" class="btn light" disabled>📞 تماس صوتی</button><button id="videoCall" class="btn light" disabled>🎥 تماس تصویری</button><button id="hangup" class="btn danger hidden">پایان تماس</button></div>
+   <div id="incomingCall" class="callbox hidden"><div id="incomingText">تماس ورودی</div><div class="row"><button id="answerCall" class="btn primary">پاسخ</button><button id="declineCall" class="btn danger">رد تماس</button></div></div>
+   <div id="callBox" class="callbox hidden"><div id="callStatus" class="small"></div><audio id="remoteAudio" autoplay></audio><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video></div>
   </div>
-  <span>🌿 خوش آمدید</span>
-</header>
-
-<main class="layout">
-
-  <aside class="panel profile">
-    <div class="avatar" id="avatar">A</div>
-    <h2 id="profileName">دوست آریو</h2>
-    <div class="muted" id="profileEmail"></div>
-
-    <div class="field">
-      <label for="nameInput">نام نمایشی شما</label>
-      <input id="nameInput" maxlength="35" placeholder="نامی که دوستان می‌بینند">
-      <button class="btn light" id="saveName" style="width:100%;margin-top:8px">ذخیره نام</button>
-    </div>
-
-    <button class="btn logout" id="logoutBtn">خروج از حساب</button>
-  </aside>
-
-  <section class="panel friends-panel">
-    <h2>👥 دوستان من</h2>
-
-    <div class="field">
-      <label for="usernameInput">نام کاربری اختصاصی من</label>
-      <input id="usernameInput" maxlength="20" placeholder="مثلاً karim123">
-      <button class="btn primary" id="saveUsername" style="width:100%;margin-top:8px">
-        ذخیره نام کاربری
-      </button>
-      <div class="small-note">نام کاربری باید حداقل ۳ حرف داشته باشد و فقط شامل حروف انگلیسی، عدد یا زیرخط باشد. پس از ثبت، قابل تغییر نیست.</div>
-    </div>
-
-    <div class="field">
-      <label for="searchUsername">جستجوی دوستان با نام کاربری</label>
-      <input id="searchUsername" maxlength="20" placeholder="مثلاً دوستت را جستجو کن">
-      <button class="btn light" id="searchFriend" style="width:100%;margin-top:8px">جستجو</button>
-      <div id="searchResult" class="small-note"></div>
-    </div>
-
-    <h3>📩 درخواست‌های دوستی</h3>
-    <div id="friendRequests" class="small-note">در حال بارگذاری…</div>
-
-    <h3>💜 دوستان من</h3>
-    <div id="friendsList" class="small-note">در حال بارگذاری…</div>
-    <div id="friendsStatus"></div>
-  </section>
-
-  <section class="panel chat">
-    <div class="chat-head">
-      <h2>💬 گفت‌وگوی دوستان</h2>
-      <span class="online">● اتاق گفت‌وگوی عمومی</span>
-    </div>
-
-    <div class="notice">
-      پیام‌هایی که اینجا می‌فرستید برای کاربران واردشده به برنامه قابل مشاهده است.
-      لطفاً اطلاعات خصوصی خود را ارسال نکنید.
-    </div>
-
-    <div class="messages" id="messages">
-      <div class="empty">در حال اتصال به گفت‌وگو…</div>
-    </div>
-
-    <div id="status"></div>
-
-    <form class="composer" id="chatForm">
-      <input id="chatInput" maxlength="1000" placeholder="پیام خود را بنویسید…" autocomplete="off" required>
-      <button class="btn primary" id="sendBtn" type="submit">ارسال</button>
-    </form>
-  </section>
-
+ </section>
 </main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc, collection, addDoc,
-  query, orderBy, limit, onSnapshot, serverTimestamp,
-  getDocs, where, updateDoc
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,addDoc,query,where,onSnapshot,orderBy,limit,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDKx6nWQH1E8cJtRo9oFh17GVx8ckI_1iU",
-  authDomain: "ario-c3c31.firebaseapp.com",
-  projectId: "ario-c3c31",
-  storageBucket: "ario-c3c31.firebasestorage.app",
-  messagingSenderId: "753782681394",
-  appId: "1:753782681394:web:500fd79c6554ae5bc4312b",
-  measurementId: "G-R6J9L3Y5ZV"
+const firebaseConfig={apiKey:"AIzaSyDKx6nWQH1E8cJtRo9oFh17GVx8ckI_1iU",authDomain:"ario-c3c31.firebaseapp.com",projectId:"ario-c3c31",storageBucket:"ario-c3c31.firebasestorage.app",messagingSenderId:"753782681394",appId:"1:753782681394:web:500fd79c6554ae5bc4312b",measurementId:"G-R6J9L3Y5ZV"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let user=null,profile={},activeFriend=null,activeChatId=null,stopFns=[],stopChat=null,authMode="login";
+let pc=null,localStream=null,activeCallId=null,callUnsub=null,candidateUnsubs=[],incomingUnsub=null,incomingData=null;
+
+function say(id,msg){$(id).textContent=msg}
+function cleanUsername(v){return v.trim().toLowerCase().replace(/^@/,"")}
+function chatId(a,b){return [a,b].sort().join("_")}
+function escInitial(v){return (v||"A").trim().slice(0,1).toUpperCase()}
+function stopListeners(){stopFns.forEach(f=>f&&f());stopFns=[];if(stopChat){stopChat();stopChat=null}if(incomingUnsub){incomingUnsub();incomingUnsub=null}}
+function showAuth(){ $("authView").classList.remove("hidden");$("appView").classList.add("hidden")}
+function showApp(){ $("authView").classList.add("hidden");$("appView").classList.remove("hidden")}
+function authMessage(t){say("authStatus",t)}
+$("showLogin").onclick=()=>{authMode="login";$("registerNameWrap").classList.add("hidden");$("authSubmit").textContent="ورود";$("showLogin").className="btn primary";$("showRegister").className="btn light";authMessage("")};
+$("showRegister").onclick=()=>{authMode="register";$("registerNameWrap").classList.remove("hidden");$("authSubmit").textContent="ساخت حساب";$("showRegister").className="btn primary";$("showLogin").className="btn light";authMessage("")};
+$("authSubmit").onclick=async()=>{
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||password.length<6){authMessage("ایمیل و رمز عبور حداقل ۶ نویسه‌ای را وارد کنید.");return}
+ $("authSubmit").disabled=true;
+ try{
+  if(authMode==="register"){
+   const name=$("registerName").value.trim()||email.split("@")[0];
+   const cred=await createUserWithEmailAndPassword(auth,email,password);
+   await updateProfile(cred.user,{displayName:name});
+   await setDoc(doc(db,"users",cred.user.uid),{displayName:name,email,createdAt:serverTimestamp()},{merge:true});
+  }else await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){console.error(e);authMessage(authError(e))}
+ finally{$("authSubmit").disabled=false}
+};
+$("resetPassword").onclick=async()=>{const email=$("email").value.trim();if(!email){authMessage("ابتدا ایمیل خود را وارد کنید.");return}try{await sendPasswordResetEmail(auth,email);authMessage("لینک بازیابی رمز عبور به ایمیل شما ارسال شد.")}catch(e){authMessage(authError(e))}};
+function authError(e){const m={"auth/invalid-email":"آدرس ایمیل معتبر نیست.","auth/user-not-found":"این حساب پیدا نشد.","auth/wrong-password":"رمز عبور اشتباه است.","auth/invalid-credential":"ایمیل یا رمز عبور اشتباه است.","auth/email-already-in-use":"این ایمیل قبلاً ثبت شده است.","auth/weak-password":"رمز عبور ضعیف است؛ حداقل ۶ نویسه وارد کنید.","auth/network-request-failed":"اتصال اینترنت را بررسی کنید."};return m[e.code]||("خطا: "+e.message)}
+
+async function loadProfile(){
+ const ref=doc(db,"users",user.uid),s=await getDoc(ref);
+ if(!s.exists()){profile={displayName:user.displayName||user.email.split("@")[0],email:user.email||""};await setDoc(ref,{...profile,createdAt:serverTimestamp()},{merge:true})}
+ else profile=s.data();
+ profile.displayName=profile.displayName||user.displayName||"دوست آریو";
+ $("profileName").textContent=profile.displayName;$("profileEmail").textContent=user.email||"";
+ $("nameInput").value=profile.displayName;$("usernameInput").value=profile.username||"";
+ renderAvatar();
+}
+function renderAvatar(){const el=$("avatar");el.innerHTML="";if(profile.avatarData){const img=document.createElement("img");img.src=profile.avatarData;el.append(img)}else el.textContent=escInitial(profile.displayName)}
+$("saveName").onclick=async()=>{const n=$("nameInput").value.trim();if(!n){say("chatStatus","نام را وارد کنید.");return}try{await setDoc(doc(db,"users",user.uid),{displayName:n,updatedAt:serverTimestamp()},{merge:true});profile.displayName=n;$("profileName").textContent=n;renderAvatar();say("chatStatus","نام نمایشی ذخیره شد.")}catch(e){say("chatStatus","ذخیره نام ناموفق بود: "+e.message)}};
+$("avatarFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){say("chatStatus","لطفاً یک عکس انتخاب کنید.");return}try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const img=new Image();img.src=data;await img.decode();const canvas=document.createElement("canvas");const scale=Math.min(1,400/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);const small=canvas.toDataURL("image/jpeg",.72);if(small.length>700000){say("chatStatus","حجم عکس هنوز زیاد است؛ عکس کوچک‌تری انتخاب کنید.");return}await setDoc(doc(db,"users",user.uid),{avatarData:small,updatedAt:serverTimestamp()},{merge:true});profile.avatarData=small;renderAvatar();say("chatStatus","عکس پروفایل ذخیره شد.")}catch(err){console.error(err);say("chatStatus","ذخیره عکس انجام نشد: "+err.message)}};
+
+$("saveUsername").onclick=async()=>{
+ const next=cleanUsername($("usernameInput").value);if(!/^[a-z0-9_]{3,20}$/.test(next)){say("chatStatus","نام کاربری باید ۳ تا ۲۰ نویسه انگلیسی، عدد یا زیرخط باشد.");return}
+ const old=profile.username||"";if(old===next){say("chatStatus","این نام کاربری فعلی شماست.");return}
+ try{
+  await runTransaction(db,async tx=>{
+   const newRef=doc(db,"usernames",next),newSnap=await tx.get(newRef);
+   if(newSnap.exists()&&newSnap.data().uid!==user.uid)throw new Error("این نام کاربری قبلاً گرفته شده است.");
+   let oldRef=null;if(old){oldRef=doc(db,"usernames",old);const oldSnap=await tx.get(oldRef);if(oldSnap.exists()&&oldSnap.data().uid===user.uid){}else oldRef=null}
+   tx.set(newRef,{uid:user.uid,displayName:profile.displayName,createdAt:serverTimestamp()});
+   if(oldRef)tx.delete(oldRef);
+   tx.set(doc(db,"users",user.uid),{username:next,updatedAt:serverTimestamp()},{merge:true});
+  });
+  profile.username=next;say("chatStatus","نام کاربری ذخیره شد: @"+next);
+ }catch(e){console.error(e);say("chatStatus",e.message)}
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+$("searchFriend").onclick=async()=>{
+ const name=cleanUsername($("searchUsername").value);if(!/^[a-z0-9_]{3,20}$/.test(name)){say("searchResult","نام کاربری معتبر وارد کنید.");return}
+ if(name===profile.username){say("searchResult","این نام کاربری خود شماست.");return}
+ say("searchResult","در حال جستجو…");
+ try{const s=await getDoc(doc(db,"usernames",name));if(!s.exists()){say("searchResult","کاربری پیدا نشد.");return}const p=s.data();if(p.uid===user.uid){say("searchResult","این حساب خود شماست.");return}
+ const box=$("searchResult");box.innerHTML="";const line=document.createElement("div");line.className="item";const label=document.createElement("span");label.textContent=(p.displayName||"کاربر آریو")+"  @"+name;const b=document.createElement("button");b.className="btn primary";b.textContent="افزودن دوست";b.onclick=async()=>{b.disabled=true;try{const q1=query(collection(db,"friendRequests"),where("fromUid","==",user.uid),where("toUid","==",p.uid));const q2=query(collection(db,"friendRequests"),where("fromUid","==",p.uid),where("toUid","==",user.uid));const [a,c]=await Promise.all([getDocs(q1),getDocs(q2)]);if([...a.docs,...c.docs].some(x=>["pending","accepted"].includes(x.data().status))){say("searchResult","درخواست قبلی یا دوستی موجود است.");return}await addDoc(collection(db,"friendRequests"),{fromUid:user.uid,toUid:p.uid,fromUsername:profile.username||"",toUsername:name,status:"pending",createdAt:serverTimestamp()});say("searchResult","درخواست دوستی ارسال شد.")}catch(e){say("searchResult","خطا در ارسال درخواست: "+e.message)}finally{b.disabled=false}};line.append(label,b);box.append(line);
+ }catch(e){say("searchResult","خطا در جستجو: "+e.message)}
+};
 
-const $ = id => document.getElementById(id);
-let currentUser = null;
-let displayName = "";
-let myUsername = "";
-let stopMessages = null;
-let stopRequests = null;
-let stopFriendsIn = null;
-let stopFriendsOut = null;
-
-function setStatus(text) {
-  $("status").textContent = text;
+function listenFriends(){
+ const incoming=query(collection(db,"friendRequests"),where("toUid","==",user.uid),where("status","==","pending"));
+ const acceptedIn=query(collection(db,"friendRequests"),where("toUid","==",user.uid),where("status","==","accepted"));
+ const acceptedOut=query(collection(db,"friendRequests"),where("fromUid","==",user.uid),where("status","==","accepted"));
+ stopFns.push(onSnapshot(incoming,s=>{const box=$("friendRequests");box.innerHTML="";if(s.empty){box.textContent="درخواست تازه‌ای ندارید.";return}s.forEach(d=>{const x=d.data(),r=document.createElement("div");r.className="item";const t=document.createElement("span");t.textContent="@"+(x.fromUsername||"کاربر");const a=document.createElement("div");a.className="actions";for(const st of ["accepted","rejected"]){const b=document.createElement("button");b.className="btn "+(st==="accepted"?"primary":"light");b.textContent=st==="accepted"?"قبول":"رد";b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"friendRequests",d.id),{status:st,updatedAt:serverTimestamp()})}catch(e){say("chatStatus","تغییر درخواست ناموفق بود: "+e.message);b.disabled=false}};a.append(b)}r.append(t,a);box.append(r)})},e=>say("chatStatus","خطای درخواست‌ها: "+e.message)));
+ let a=[],b=[];function draw(){const box=$("friendsList");box.innerHTML="";const map=new Map();a.forEach(d=>map.set(d.fromUid,{uid:d.fromUid,username:d.fromUsername||"دوست"}));b.forEach(d=>map.set(d.toUid,{uid:d.toUid,username:d.toUsername||"دوست"}));if(!map.size){box.textContent="هنوز دوستی ندارید.";return}map.forEach(p=>{const r=document.createElement("div");r.className="item";const t=document.createElement("span");t.textContent="@"+p.username;const btn=document.createElement("button");btn.className="btn primary";btn.textContent="پیام خصوصی";btn.onclick=()=>openChat(p);r.append(t,btn);box.append(r)})}
+ stopFns.push(onSnapshot(acceptedIn,s=>{a=s.docs.map(d=>d.data());draw()},e=>say("chatStatus","خطای دوستان: "+e.message)));
+ stopFns.push(onSnapshot(acceptedOut,s=>{b=s.docs.map(d=>d.data());draw()},e=>say("chatStatus","خطای دوستان: "+e.message)));
 }
-
-function setFriendsStatus(text) {
-  $("friendsStatus").textContent = text;
+async function openChat(friend){
+ activeFriend=friend;activeChatId=chatId(user.uid,friend.uid);
+ try{await setDoc(doc(db,"chats",activeChatId),{members:[user.uid,friend.uid].sort(),updatedAt:serverTimestamp()},{merge:true});
+ if(stopChat)stopChat();$("chatTitle").textContent="💬 گفتگوی خصوصی";$("chatPeer").textContent="@"+friend.username;$("chatInput").disabled=false;$("sendBtn").disabled=false;$("voiceCall").disabled=false;$("videoCall").disabled=false;
+ const q=query(collection(db,"chats",activeChatId,"messages"),orderBy("createdAt","asc"),limit(100));
+ stopChat=onSnapshot(q,s=>{const box=$("messages");box.innerHTML="";if(s.empty){box.innerHTML='<div class="empty">هنوز پیامی نیست. سلام کن! 🌷</div>';return}s.forEach(d=>{const m=d.data(),el=document.createElement("div");el.className="msg"+(m.uid===user.uid?" mine":"");const who=document.createElement("div");who.className="who";who.textContent=m.uid===user.uid?"شما":(m.name||friend.username);const body=document.createElement("div");body.textContent=m.text||"";const when=document.createElement("div");when.className="when";when.textContent=m.createdAt?.toDate?m.createdAt.toDate().toLocaleString("fa-IR"):"اکنون";el.append(who,body,when);box.append(el)});box.scrollTop=box.scrollHeight},e=>say("chatStatus","خطای پیام خصوصی: "+e.message));
+ }catch(e){say("chatStatus","بازکردن گفتگو ناموفق بود: "+e.message)}
 }
+$("chatForm").onsubmit=async e=>{e.preventDefault();const text=$("chatInput").value.trim();if(!text||!activeChatId)return;$("sendBtn").disabled=true;try{await addDoc(collection(db,"chats",activeChatId,"messages"),{uid:user.uid,name:profile.displayName,text,createdAt:serverTimestamp()});$("chatInput").value=""}catch(e){say("chatStatus","ارسال پیام ناموفق بود: "+e.message)}finally{$("sendBtn").disabled=false}};
 
-function initials(name) {
-  return (name || "A").trim().slice(0,1).toUpperCase();
+async function stopCall(){
+ if(callUnsub){callUnsub();callUnsub=null}candidateUnsubs.forEach(f=>f());candidateUnsubs=[];
+ if(pc){pc.close();pc=null}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
+ $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;$("remoteAudio").srcObject=null;
+ $("callBox").classList.add("hidden");$("hangup").classList.add("hidden");activeCallId=null;incomingData=null;
 }
-
-function cleanUsername(value) {
-  return value.trim().toLowerCase().replace(/^@/, "");
+async function beginCall(video){
+ if(!activeFriend){say("chatStatus","ابتدا یک دوست انتخاب کنید.");return}
+ try{
+  await stopCall();localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:video});pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+  localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));$("localVideo").srcObject=video?localStream:null;
+  pc.ontrack=e=>{const stream=e.streams[0];if(video)$("remoteVideo").srcObject=stream;else $("remoteAudio").srcObject=stream};
+  const callRef=doc(collection(db,"calls"));activeCallId=callRef.id;
+  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+  await setDoc(callRef,{callerId:user.uid,calleeId:activeFriend.uid,callerName:profile.displayName,video,status:"ringing",offer:{type:offer.type,sdp:offer.sdp},createdAt:serverTimestamp()});
+  const callerCand=collection(db,"calls",activeCallId,"callerCandidates");
+  pc.onicecandidate=e=>{if(e.candidate)addDoc(callerCand,e.candidate.toJSON()).catch(console.error)};
+  callUnsub=onSnapshot(callRef,async s=>{const d=s.data();if(!d)return;if(d.answer&&!pc.currentRemoteDescription)await pc.setRemoteDescription(new RTCSessionDescription(d.answer));if(["ended","rejected"].includes(d.status)){say("callStatus","تماس پایان یافت.");await stopCall()}});
+  const answerCand=collection(db,"calls",activeCallId,"calleeCandidates");
+  candidateUnsubs.push(onSnapshot(answerCand,s=>s.docChanges().forEach(c=>{if(c.type==="added"&&pc)pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(console.error)})));
+  $("callBox").classList.remove("hidden");$("hangup").classList.remove("hidden");say("callStatus","در حال تماس با دوست شما…");
+ }catch(e){console.error(e);say("chatStatus","شروع تماس ناموفق بود: "+e.message);await stopCall()}
 }
-
-async function loadProfile(user) {
-  const profileRef = doc(db, "users", user.uid);
-  const snap = await getDoc(profileRef);
-
-  displayName = snap.exists() && snap.data().displayName
-    ? snap.data().displayName
-    : (user.email ? user.email.split("@")[0] : "دوست آریو");
-
-  myUsername = snap.exists() && snap.data().username
-    ? snap.data().username
-    : "";
-
-  $("profileName").textContent = displayName;
-  $("profileEmail").textContent = user.email || "";
-  $("nameInput").value = displayName;
-  $("avatar").textContent = initials(displayName);
-  $("usernameInput").value = myUsername;
-
-  if (!snap.exists()) {
-    await setDoc(profileRef, {
-      displayName,
-      email: user.email || "",
-      createdAt: serverTimestamp()
-    }, {merge:true});
-  }
+$("voiceCall").onclick=()=>beginCall(false);$("videoCall").onclick=()=>beginCall(true);
+async function listenIncoming(){
+ const q=query(collection(db,"calls"),where("calleeId","==",user.uid),where("status","==","ringing"));
+ incomingUnsub=onSnapshot(q,s=>{const d=s.docs.find(x=>x.data().status==="ringing");if(!d)return;incomingData={id:d.id,...d.data()};$("incomingText").textContent="تماس ورودی از "+(incomingData.callerName||"دوست آریو");$("incomingCall").classList.remove("hidden")},e=>console.error(e));
 }
-
-async function saveProfileName() {
-  const nextName = $("nameInput").value.trim();
-  if (!nextName) {
-    setStatus("لطفاً یک نام وارد کنید.");
-    return;
-  }
-
-  try {
-    await setDoc(doc(db, "users", currentUser.uid), {
-      displayName: nextName,
-      email: currentUser.email || "",
-      updatedAt: serverTimestamp()
-    }, {merge:true});
-
-    displayName = nextName;
-    $("profileName").textContent = displayName;
-    $("avatar").textContent = initials(displayName);
-    setStatus("نام نمایشی ذخیره شد.");
-  } catch(error) {
-    console.error(error);
-    setStatus("ذخیره نام انجام نشد. قوانین Firestore را بررسی کنید.");
-  }
-}
-
-async function saveUsername() {
-  const username = cleanUsername($("usernameInput").value);
-
-  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-    setFriendsStatus("نام کاربری باید ۳ تا ۲۰ نویسه و شامل حروف انگلیسی، عدد یا زیرخط باشد.");
-    return;
-  }
-
-  if (myUsername) {
-    setFriendsStatus("نام کاربری شما قبلاً ثبت شده و قابل تغییر نیست: @" + myUsername);
-    return;
-  }
-
-  $("saveUsername").disabled = true;
-
-  try {
-    const usernameRef = doc(db, "usernames", username);
-    const existing = await getDoc(usernameRef);
-
-    if (existing.exists()) {
-      setFriendsStatus("این نام کاربری قبلاً انتخاب شده است. نام دیگری امتحان کنید.");
-      return;
-    }
-
-    await setDoc(usernameRef, {
-      uid: currentUser.uid,
-      displayName: displayName,
-      createdAt: serverTimestamp()
-    });
-
-    await setDoc(doc(db, "users", currentUser.uid), {
-      username: username,
-      updatedAt: serverTimestamp()
-    }, {merge:true});
-
-    myUsername = username;
-    $("usernameInput").value = username;
-    setFriendsStatus("نام کاربری شما با موفقیت ثبت شد: @" + username);
-  } catch(error) {
-    console.error(error);
-    setFriendsStatus("ثبت نام کاربری انجام نشد. قوانین Firestore را بررسی کنید.");
-  } finally {
-    $("saveUsername").disabled = false;
-  }
-}
-
-async function searchFriend() {
-  const username = cleanUsername($("searchUsername").value);
-  const result = $("searchResult");
-
-  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-    result.textContent = "نام کاربری را درست وارد کنید.";
-    return;
-  }
-
-  if (username === myUsername) {
-    result.textContent = "این نام کاربری خود شماست!";
-    return;
-  }
-
-  result.textContent = "در حال جستجو…";
-  $("searchFriend").disabled = true;
-
-  try {
-    const snap = await getDoc(doc(db, "usernames", username));
-
-    if (!snap.exists()) {
-      result.textContent = "کاربری با این نام پیدا نشد.";
-      return;
-    }
-
-    const person = snap.data();
-
-    if (person.uid === currentUser.uid) {
-      result.textContent = "این حساب متعلق به خود شماست.";
-      return;
-    }
-
-    result.innerHTML = "";
-
-    const row = document.createElement("div");
-    row.className = "friend-item";
-
-    const info = document.createElement("div");
-    info.className = "friend-info";
-    info.textContent = (person.displayName || "کاربر آریو") + "  @" + username;
-
-    const button = document.createElement("button");
-    button.className = "btn primary";
-    button.textContent = "ارسال درخواست";
-
-    button.addEventListener("click", async () => {
-      button.disabled = true;
-      try {
-        const outgoing = await getDocs(query(
-          collection(db, "friendRequests"),
-          where("fromUid", "==", currentUser.uid),
-          where("toUid", "==", person.uid)
-        ));
-
-        const incoming = await getDocs(query(
-          collection(db, "friendRequests"),
-          where("fromUid", "==", person.uid),
-          where("toUid", "==", currentUser.uid)
-        ));
-
-        const already = [...outgoing.docs, ...incoming.docs].some(d =>
-          ["pending", "accepted"].includes(d.data().status)
-        );
-
-        if (already) {
-          result.textContent = "برای این کاربر قبلاً درخواست فرستاده شده یا دوستی برقرار است.";
-          return;
-        }
-
-        await addDoc(collection(db, "friendRequests"), {
-          fromUid: currentUser.uid,
-          toUid: person.uid,
-          fromUsername: myUsername,
-          toUsername: username,
-          status: "pending",
-          createdAt: serverTimestamp()
-        });
-
-        result.textContent = "درخواست دوستی برای @" + username + " ارسال شد.";
-      } catch(error) {
-        console.error(error);
-        result.textContent = "ارسال درخواست ناموفق بود. قوانین Firestore را بررسی کنید.";
-      } finally {
-        button.disabled = false;
-      }
-    });
-
-    row.append(info, button);
-    result.appendChild(row);
-  } catch(error) {
-    console.error(error);
-    result.textContent = "جستجو انجام نشد. اتصال و قوانین Firestore را بررسی کنید.";
-  } finally {
-    $("searchFriend").disabled = false;
-  }
-}
-
-function listenToFriendRequests() {
-  if (stopRequests) stopRequests();
-
-  const q = query(
-    collection(db, "friendRequests"),
-    where("toUid", "==", currentUser.uid),
-    where("status", "==", "pending")
-  );
-
-  stopRequests = onSnapshot(q, snapshot => {
-    const box = $("friendRequests");
-    box.innerHTML = "";
-
-    if (snapshot.empty) {
-      box.textContent = "درخواست تازه‌ای ندارید.";
-      return;
-    }
-
-    snapshot.forEach(item => {
-      const data = item.data();
-      const row = document.createElement("div");
-      row.className = "friend-item";
-
-      const info = document.createElement("div");
-      info.className = "friend-info";
-      info.textContent = "@" + (data.fromUsername || "کاربر آریو") + " برای شما درخواست فرستاده است.";
-
-      const actions = document.createElement("div");
-      actions.className = "friend-actions";
-
-      const accept = document.createElement("button");
-      accept.className = "btn primary";
-      accept.textContent = "قبول";
-
-      const reject = document.createElement("button");
-      reject.className = "btn light";
-      reject.textContent = "رد";
-
-      accept.addEventListener("click", () => updateRequest(item.id, "accepted", accept, reject));
-      reject.addEventListener("click", () => updateRequest(item.id, "rejected", accept, reject));
-
-      actions.append(accept, reject);
-      row.append(info, actions);
-      box.appendChild(row);
-    });
-  }, error => {
-    console.error(error);
-    $("friendRequests").textContent = "بارگذاری درخواست‌ها ناموفق بود.";
-  });
-}
-
-async function updateRequest(id, status, accept, reject) {
-  accept.disabled = true;
-  reject.disabled = true;
-
-  try {
-    await updateDoc(doc(db, "friendRequests", id), {
-      status,
-      updatedAt: serverTimestamp()
-    });
-
-    setFriendsStatus(status === "accepted" ? "درخواست دوستی پذیرفته شد." : "درخواست رد شد.");
-  } catch(error) {
-    console.error(error);
-    setFriendsStatus("تغییر درخواست انجام نشد. قوانین Firestore را بررسی کنید.");
-    accept.disabled = false;
-    reject.disabled = false;
-  }
-}
-
-function listenToFriends() {
-  if (stopFriendsIn) stopFriendsIn();
-  if (stopFriendsOut) stopFriendsOut();
-
-  const incomingQuery = query(
-    collection(db, "friendRequests"),
-    where("toUid", "==", currentUser.uid),
-    where("status", "==", "accepted")
-  );
-
-  const outgoingQuery = query(
-    collection(db, "friendRequests"),
-    where("fromUid", "==", currentUser.uid),
-    where("status", "==", "accepted")
-  );
-
-  let incomingDocs = [];
-  let outgoingDocs = [];
-
-  function renderFriends() {
-    const box = $("friendsList");
-    box.innerHTML = "";
-
-    const all = [
-      ...incomingDocs.map(d => ({
-        username: d.toUsername,
-        otherUsername: d.fromUsername
-      })),
-      ...outgoingDocs.map(d => ({
-        username: d.fromUsername,
-        otherUsername: d.toUsername
-      }))
-    ];
-
-    const unique = [...new Set(all.map(x => x.otherUsername).filter(Boolean))];
-
-    if (!unique.length) {
-      box.textContent = "هنوز دوستی اضافه نکرده‌اید.";
-      return;
-    }
-
-    unique.forEach(username => {
-      const row = document.createElement("div");
-      row.className = "friend-item";
-      row.textContent = "@" + username;
-      box.appendChild(row);
-    });
-  }
-
-  stopFriendsIn = onSnapshot(incomingQuery, snapshot => {
-    incomingDocs = snapshot.docs.map(d => d.data());
-    renderFriends();
-  }, error => {
-    console.error(error);
-    setFriendsStatus("بارگذاری فهرست دوستان با خطا روبه‌رو شد.");
-  });
-
-  stopFriendsOut = onSnapshot(outgoingQuery, snapshot => {
-    outgoingDocs = snapshot.docs.map(d => d.data());
-    renderFriends();
-  }, error => {
-    console.error(error);
-    setFriendsStatus("بارگذاری فهرست دوستان با خطا روبه‌رو شد.");
-  });
-}
-
-function listenToMessages() {
-  if (stopMessages) stopMessages();
-
-  const q = query(
-    collection(db, "messages"),
-    orderBy("createdAt", "desc"),
-    limit(60)
-  );
-
-  stopMessages = onSnapshot(q, snapshot => {
-    const box = $("messages");
-    box.innerHTML = "";
-
-    if (snapshot.empty) {
-      box.innerHTML = '<div class="empty">هنوز پیامی نیست.<br>اولین پیام را شما بفرستید 🌷</div>';
-      return;
-    }
-
-    const docs = snapshot.docs.slice().reverse();
-
-    for (const item of docs) {
-      const data = item.data();
-      const mine = data.uid === currentUser.uid;
-
-      const bubble = document.createElement("div");
-      bubble.className = "msg" + (mine ? " mine" : "");
-
-      const who = document.createElement("div");
-      who.className = "who";
-      who.textContent = mine ? "شما" : (data.name || "دوست آریو");
-
-      const body = document.createElement("div");
-      body.textContent = data.text || "";
-
-      const when = document.createElement("div");
-      when.className = "when";
-      when.textContent = data.createdAt?.toDate
-        ? data.createdAt.toDate().toLocaleString("fa-IR")
-        : "اکنون";
-
-      bubble.append(who, body, when);
-      box.appendChild(bubble);
-    }
-
-    box.scrollTop = box.scrollHeight;
-  }, error => {
-    console.error(error);
-    setStatus("اتصال به گفت‌وگو برقرار نشد. تنظیمات Firestore را بررسی کنید.");
-    $("messages").innerHTML = '<div class="empty">اتصال به بخش گفتگو برقرار نشد.</div>';
-  });
-}
-
-$("saveName").addEventListener("click", saveProfileName);
-$("saveUsername").addEventListener("click", saveUsername);
-$("searchFriend").addEventListener("click", searchFriend);
-
-$("chatForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const text = $("chatInput").value.trim();
-  if (!text || !currentUser) return;
-
-  $("sendBtn").disabled = true;
-
-  try {
-    await addDoc(collection(db, "messages"), {
-      uid: currentUser.uid,
-      name: displayName,
-      text,
-      createdAt: serverTimestamp()
-    });
-
-    $("chatInput").value = "";
-    setStatus("");
-  } catch(error) {
-    console.error(error);
-    setStatus("پیام ارسال نشد. تنظیمات Firestore را بررسی کنید.");
-  } finally {
-    $("sendBtn").disabled = false;
-  }
-});
-
-$("logoutBtn").addEventListener("click", async () => {
-  if (stopMessages) stopMessages();
-  if (stopRequests) stopRequests();
-  if (stopFriendsIn) stopFriendsIn();
-  if (stopFriendsOut) stopFriendsOut();
-
-  await signOut(auth);
-  location.href = "./";
-});
-
-onAuthStateChanged(auth, async user => {
-  if (!user) {
-    location.href = "./";
-    return;
-  }
-
-  currentUser = user;
-
-  try {
-    await loadProfile(user);
-    listenToMessages();
-    listenToFriendRequests();
-    listenToFriends();
-  } catch(error) {
-    console.error(error);
-    setStatus("پروفایل بارگذاری نشد. تنظیمات Firestore را بررسی کنید.");
-  }
+$("answerCall").onclick=async()=>{
+ if(!incomingData)return;const data=incomingData,id=data.id;
+ try{
+  await stopCall();activeCallId=id;pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!data.video});localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+  $("localVideo").srcObject=data.video?localStream:null;pc.ontrack=e=>{if(data.video)$("remoteVideo").srcObject=e.streams[0];else $("remoteAudio").srcObject=e.streams[0]};
+  await pc.setRemoteDescription(new RTCSessionDescription(data.offer));const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
+  await updateDoc(doc(db,"calls",id),{answer:{type:answer.type,sdp:answer.sdp},status:"answered"});
+  const ref=collection(db,"calls",id,"calleeCandidates");pc.onicecandidate=e=>{if(e.candidate)addDoc(ref,e.candidate.toJSON()).catch(console.error)};
+  candidateUnsubs.push(onSnapshot(collection(db,"calls",id,"callerCandidates"),s=>s.docChanges().forEach(c=>{if(c.type==="added"&&pc)pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(console.error)})));
+  callUnsub=onSnapshot(doc(db,"calls",id),s=>{if(["ended","rejected"].includes(s.data()?.status))stopCall()});
+  $("incomingCall").classList.add("hidden");$("callBox").classList.remove("hidden");$("hangup").classList.remove("hidden");say("callStatus","تماس برقرار شد.");
+ }catch(e){say("chatStatus","پاسخ به تماس ناموفق بود: "+e.message);await stopCall()}
+};
+$("declineCall").onclick=async()=>{if(incomingData){try{await updateDoc(doc(db,"calls",incomingData.id),{status:"rejected"})}catch(e){console.error(e)}}$("incomingCall").classList.add("hidden");incomingData=null};
+$("hangup").onclick=async()=>{if(activeCallId){try{await updateDoc(doc(db,"calls",activeCallId),{status:"ended"})}catch(e){console.error(e)}}await stopCall()};
+$("logoutBtn").onclick=async()=>{stopListeners();await stopCall();await signOut(auth)};
+onAuthStateChanged(auth,async u=>{
+ if(!u){user=null;stopListeners();showAuth();return}
+ user=u;showApp();try{await loadProfile();listenFriends();listenIncoming()}catch(e){console.error(e);say("chatStatus","بارگذاری حساب ناموفق بود: "+e.message)}
 });
 </script>
 </body>
