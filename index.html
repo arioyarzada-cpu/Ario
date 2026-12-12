@@ -1,4 +1,5 @@
-<!doctype html><!doctype html>
+
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -6,67 +7,143 @@
 <meta name="theme-color" content="#172554">
 <title>Ario | دورهمی دوستان</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5ff;color:#172033;font-family:Tahoma,Arial,sans-serif}
-button,input{font:inherit}.top{background:linear-gradient(120deg,#312e81,#2563eb);color:white;padding:18px max(16px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand h1{margin:0;font-size:26px}.brand p{margin:5px 0 0;font-size:12px;opacity:.85}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5ff;color:#172033;font-family:Tahoma,Arial,sans-serif}
+button,input{font:inherit}
+.top{background:linear-gradient(120deg,#312e81,#2563eb);color:white;padding:18px max(16px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand h1{margin:0;font-size:26px}
+.brand p{margin:5px 0 0;font-size:12px;opacity:.85}
 .layout{max-width:1050px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:270px 1fr;gap:18px}
 .panel{background:white;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 8px 26px #1e3a8a0d}
 .profile{padding:18px;height:max-content;position:sticky;top:15px}
 .avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#e0e7ff;color:#3730a3;font-size:27px;font-weight:bold;border:3px solid #c7d2fe}
-.profile h2{text-align:center;font-size:18px;margin:0 0 5px}.muted{color:#64748b;font-size:12px;overflow-wrap:anywhere;text-align:center}
-.field{margin-top:15px}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
+.profile h2{text-align:center;font-size:18px;margin:0 0 5px}
+.muted{color:#64748b;font-size:12px;overflow-wrap:anywhere;text-align:center}
+.field{margin-top:15px}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
 input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;background:white;outline:none}
 input:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f122}
 .btn{border:0;border-radius:10px;padding:11px 14px;cursor:pointer;font-weight:bold}
-.primary{background:#4338ca;color:white}.light{background:#eef2ff;color:#3730a3}.logout{width:100%;margin-top:16px;background:#fff1f2;color:#be123c}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:#4338ca;color:white}
+.light{background:#eef2ff;color:#3730a3}
+.logout{width:100%;margin-top:16px;background:#fff1f2;color:#be123c}
 .chat{min-height:590px;display:flex;flex-direction:column;overflow:hidden}
 .chat-head{padding:18px 20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.chat-head h2{margin:0;font-size:18px}.online{font-size:12px;color:#15803d}
+.chat-head h2{margin:0;font-size:18px}
+.online{font-size:12px;color:#15803d}
 .notice{margin:14px 18px 0;background:#eff6ff;color:#1e40af;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.8}
 .messages{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:300px;max-height:430px;overflow:auto}
 .msg{max-width:82%;background:#f1f5f9;border-radius:14px 14px 4px 14px;padding:10px 12px;align-self:flex-start;line-height:1.7;overflow-wrap:anywhere}
 .msg.mine{align-self:flex-end;background:#e0e7ff;border-radius:14px 14px 14px 4px}
-.msg .who{font-size:11px;color:#4338ca;font-weight:bold;margin-bottom:3px}.msg .when{font-size:10px;color:#64748b;margin-top:4px}
+.msg .who{font-size:11px;color:#4338ca;font-weight:bold;margin-bottom:3px}
+.msg .when{font-size:10px;color:#64748b;margin-top:4px}
 .empty{text-align:center;color:#64748b;font-size:13px;margin:auto;line-height:2}
 .composer{padding:14px;border-top:1px solid #e2e8f0;display:flex;gap:8px}
-.composer input{flex:1;min-width:0}.composer button{min-width:82px}
+.composer input{flex:1;min-width:0}
+.composer button{min-width:82px}
 #status{padding:0 18px 12px;color:#64748b;font-size:11px;line-height:1.8}
 .hidden{display:none!important}
-@media(max-width:700px){.layout{grid-template-columns:1fr;margin:12px auto}.profile{position:static;display:grid;grid-template-columns:65px 1fr;align-items:center;gap:0 12px;padding:13px}.avatar{width:56px;height:56px;grid-row:span 2;margin:0}.profile h2,.profile .muted{text-align:right}.profile .field{grid-column:1/-1;margin-top:12px}.profile .logout{grid-column:1/-1;margin-top:10px}.chat{min-height:65vh}.messages{max-height:48vh}.top{padding:15px}}
+.friends-panel{grid-column:1/-1;padding:18px}
+.friends-panel h2{margin:0 0 12px;font-size:18px}
+.friends-panel h3{font-size:15px;margin:20px 0 10px}
+.friend-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #e2e8f0;font-size:13px}
+.friend-item:last-child{border-bottom:0}
+.friend-info{overflow-wrap:anywhere}
+.friend-actions{display:flex;gap:6px;flex-wrap:wrap}
+.friend-actions button{padding:8px 10px;font-size:12px}
+.small-note{font-size:11px;color:#64748b;line-height:1.8;margin-top:7px}
+#friendsStatus{font-size:12px;color:#64748b;margin-top:10px;line-height:1.8}
+@media(max-width:700px){
+ .layout{grid-template-columns:1fr;margin:12px auto}
+ .profile{position:static;display:grid;grid-template-columns:65px 1fr;align-items:center;gap:0 12px;padding:13px}
+ .avatar{width:56px;height:56px;grid-row:span 2;margin:0}
+ .profile h2,.profile .muted{text-align:right}
+ .profile .field{grid-column:1/-1;margin-top:12px}
+ .profile .logout{grid-column:1/-1;margin-top:10px}
+ .chat{min-height:65vh}
+ .messages{max-height:48vh}
+ .top{padding:15px}
+ .friends-panel{grid-column:auto}
+}
 </style>
 </head>
 <body>
+
 <header class="top">
-  <div class="brand"><h1>Ario</h1><p>دورهمی دوستان؛ جایی برای گفتگو</p></div>
+  <div class="brand">
+    <h1>Ario</h1>
+    <p>دورهمی دوستان؛ جایی برای گفتگو</p>
+  </div>
   <span>🌿 خوش آمدید</span>
 </header>
 
 <main class="layout">
+
   <aside class="panel profile">
     <div class="avatar" id="avatar">A</div>
     <h2 id="profileName">دوست آریو</h2>
     <div class="muted" id="profileEmail"></div>
+
     <div class="field">
       <label for="nameInput">نام نمایشی شما</label>
       <input id="nameInput" maxlength="35" placeholder="نامی که دوستان می‌بینند">
       <button class="btn light" id="saveName" style="width:100%;margin-top:8px">ذخیره نام</button>
     </div>
+
     <button class="btn logout" id="logoutBtn">خروج از حساب</button>
   </aside>
+
+  <section class="panel friends-panel">
+    <h2>👥 دوستان من</h2>
+
+    <div class="field">
+      <label for="usernameInput">نام کاربری اختصاصی من</label>
+      <input id="usernameInput" maxlength="20" placeholder="مثلاً karim123">
+      <button class="btn primary" id="saveUsername" style="width:100%;margin-top:8px">
+        ذخیره نام کاربری
+      </button>
+      <div class="small-note">نام کاربری باید حداقل ۳ حرف داشته باشد و فقط شامل حروف انگلیسی، عدد یا زیرخط باشد. پس از ثبت، قابل تغییر نیست.</div>
+    </div>
+
+    <div class="field">
+      <label for="searchUsername">جستجوی دوستان با نام کاربری</label>
+      <input id="searchUsername" maxlength="20" placeholder="مثلاً دوستت را جستجو کن">
+      <button class="btn light" id="searchFriend" style="width:100%;margin-top:8px">جستجو</button>
+      <div id="searchResult" class="small-note"></div>
+    </div>
+
+    <h3>📩 درخواست‌های دوستی</h3>
+    <div id="friendRequests" class="small-note">در حال بارگذاری…</div>
+
+    <h3>💜 دوستان من</h3>
+    <div id="friendsList" class="small-note">در حال بارگذاری…</div>
+    <div id="friendsStatus"></div>
+  </section>
 
   <section class="panel chat">
     <div class="chat-head">
       <h2>💬 گفت‌وگوی دوستان</h2>
       <span class="online">● اتاق گفت‌وگوی عمومی</span>
     </div>
-    <div class="notice">پیام‌هایی که اینجا می‌فرستید برای کاربران واردشده به برنامه قابل مشاهده است. لطفاً اطلاعات خصوصی خود را ارسال نکنید.</div>
-    <div class="messages" id="messages"><div class="empty">در حال اتصال به گفت‌وگو…</div></div>
+
+    <div class="notice">
+      پیام‌هایی که اینجا می‌فرستید برای کاربران واردشده به برنامه قابل مشاهده است.
+      لطفاً اطلاعات خصوصی خود را ارسال نکنید.
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="empty">در حال اتصال به گفت‌وگو…</div>
+    </div>
+
     <div id="status"></div>
+
     <form class="composer" id="chatForm">
       <input id="chatInput" maxlength="1000" placeholder="پیام خود را بنویسید…" autocomplete="off" required>
       <button class="btn primary" id="sendBtn" type="submit">ارسال</button>
     </form>
   </section>
+
 </main>
 
 <script type="module">
@@ -74,7 +151,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebas
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, collection, addDoc,
-  query, orderBy, limit, onSnapshot, serverTimestamp
+  query, orderBy, limit, onSnapshot, serverTimestamp,
+  getDocs, where, updateDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -86,6 +164,7 @@ const firebaseConfig = {
   appId: "1:753782681394:web:500fd79c6554ae5bc4312b",
   measurementId: "G-R6J9L3Y5ZV"
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -93,21 +172,46 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 let currentUser = null;
 let displayName = "";
+let myUsername = "";
 let stopMessages = null;
+let stopRequests = null;
+let stopFriendsIn = null;
+let stopFriendsOut = null;
 
-function setStatus(text){ $("status").textContent = text; }
-function initials(name){ return (name || "A").trim().slice(0,1).toUpperCase(); }
+function setStatus(text) {
+  $("status").textContent = text;
+}
 
-async function loadProfile(user){
+function setFriendsStatus(text) {
+  $("friendsStatus").textContent = text;
+}
+
+function initials(name) {
+  return (name || "A").trim().slice(0,1).toUpperCase();
+}
+
+function cleanUsername(value) {
+  return value.trim().toLowerCase().replace(/^@/, "");
+}
+
+async function loadProfile(user) {
   const profileRef = doc(db, "users", user.uid);
   const snap = await getDoc(profileRef);
+
   displayName = snap.exists() && snap.data().displayName
     ? snap.data().displayName
     : (user.email ? user.email.split("@")[0] : "دوست آریو");
+
+  myUsername = snap.exists() && snap.data().username
+    ? snap.data().username
+    : "";
+
   $("profileName").textContent = displayName;
   $("profileEmail").textContent = user.email || "";
   $("nameInput").value = displayName;
   $("avatar").textContent = initials(displayName);
+  $("usernameInput").value = myUsername;
+
   if (!snap.exists()) {
     await setDoc(profileRef, {
       displayName,
@@ -117,66 +221,373 @@ async function loadProfile(user){
   }
 }
 
-async function saveProfileName(){
+async function saveProfileName() {
   const nextName = $("nameInput").value.trim();
-  if (!nextName) { setStatus("لطفاً یک نام وارد کنید."); return; }
+  if (!nextName) {
+    setStatus("لطفاً یک نام وارد کنید.");
+    return;
+  }
+
   try {
     await setDoc(doc(db, "users", currentUser.uid), {
       displayName: nextName,
       email: currentUser.email || "",
       updatedAt: serverTimestamp()
     }, {merge:true});
+
     displayName = nextName;
     $("profileName").textContent = displayName;
     $("avatar").textContent = initials(displayName);
     setStatus("نام نمایشی ذخیره شد.");
   } catch(error) {
     console.error(error);
-    setStatus("ذخیره نام انجام نشد. تنظیمات پایگاه داده را بررسی کنید.");
+    setStatus("ذخیره نام انجام نشد. قوانین Firestore را بررسی کنید.");
   }
 }
 
-function listenToMessages(){
+async function saveUsername() {
+  const username = cleanUsername($("usernameInput").value);
+
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+    setFriendsStatus("نام کاربری باید ۳ تا ۲۰ نویسه و شامل حروف انگلیسی، عدد یا زیرخط باشد.");
+    return;
+  }
+
+  if (myUsername) {
+    setFriendsStatus("نام کاربری شما قبلاً ثبت شده و قابل تغییر نیست: @" + myUsername);
+    return;
+  }
+
+  $("saveUsername").disabled = true;
+
+  try {
+    const usernameRef = doc(db, "usernames", username);
+    const existing = await getDoc(usernameRef);
+
+    if (existing.exists()) {
+      setFriendsStatus("این نام کاربری قبلاً انتخاب شده است. نام دیگری امتحان کنید.");
+      return;
+    }
+
+    await setDoc(usernameRef, {
+      uid: currentUser.uid,
+      displayName: displayName,
+      createdAt: serverTimestamp()
+    });
+
+    await setDoc(doc(db, "users", currentUser.uid), {
+      username: username,
+      updatedAt: serverTimestamp()
+    }, {merge:true});
+
+    myUsername = username;
+    $("usernameInput").value = username;
+    setFriendsStatus("نام کاربری شما با موفقیت ثبت شد: @" + username);
+  } catch(error) {
+    console.error(error);
+    setFriendsStatus("ثبت نام کاربری انجام نشد. قوانین Firestore را بررسی کنید.");
+  } finally {
+    $("saveUsername").disabled = false;
+  }
+}
+
+async function searchFriend() {
+  const username = cleanUsername($("searchUsername").value);
+  const result = $("searchResult");
+
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+    result.textContent = "نام کاربری را درست وارد کنید.";
+    return;
+  }
+
+  if (username === myUsername) {
+    result.textContent = "این نام کاربری خود شماست!";
+    return;
+  }
+
+  result.textContent = "در حال جستجو…";
+  $("searchFriend").disabled = true;
+
+  try {
+    const snap = await getDoc(doc(db, "usernames", username));
+
+    if (!snap.exists()) {
+      result.textContent = "کاربری با این نام پیدا نشد.";
+      return;
+    }
+
+    const person = snap.data();
+
+    if (person.uid === currentUser.uid) {
+      result.textContent = "این حساب متعلق به خود شماست.";
+      return;
+    }
+
+    result.innerHTML = "";
+
+    const row = document.createElement("div");
+    row.className = "friend-item";
+
+    const info = document.createElement("div");
+    info.className = "friend-info";
+    info.textContent = (person.displayName || "کاربر آریو") + "  @" + username;
+
+    const button = document.createElement("button");
+    button.className = "btn primary";
+    button.textContent = "ارسال درخواست";
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const outgoing = await getDocs(query(
+          collection(db, "friendRequests"),
+          where("fromUid", "==", currentUser.uid),
+          where("toUid", "==", person.uid)
+        ));
+
+        const incoming = await getDocs(query(
+          collection(db, "friendRequests"),
+          where("fromUid", "==", person.uid),
+          where("toUid", "==", currentUser.uid)
+        ));
+
+        const already = [...outgoing.docs, ...incoming.docs].some(d =>
+          ["pending", "accepted"].includes(d.data().status)
+        );
+
+        if (already) {
+          result.textContent = "برای این کاربر قبلاً درخواست فرستاده شده یا دوستی برقرار است.";
+          return;
+        }
+
+        await addDoc(collection(db, "friendRequests"), {
+          fromUid: currentUser.uid,
+          toUid: person.uid,
+          fromUsername: myUsername,
+          toUsername: username,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+
+        result.textContent = "درخواست دوستی برای @" + username + " ارسال شد.";
+      } catch(error) {
+        console.error(error);
+        result.textContent = "ارسال درخواست ناموفق بود. قوانین Firestore را بررسی کنید.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    row.append(info, button);
+    result.appendChild(row);
+  } catch(error) {
+    console.error(error);
+    result.textContent = "جستجو انجام نشد. اتصال و قوانین Firestore را بررسی کنید.";
+  } finally {
+    $("searchFriend").disabled = false;
+  }
+}
+
+function listenToFriendRequests() {
+  if (stopRequests) stopRequests();
+
+  const q = query(
+    collection(db, "friendRequests"),
+    where("toUid", "==", currentUser.uid),
+    where("status", "==", "pending")
+  );
+
+  stopRequests = onSnapshot(q, snapshot => {
+    const box = $("friendRequests");
+    box.innerHTML = "";
+
+    if (snapshot.empty) {
+      box.textContent = "درخواست تازه‌ای ندارید.";
+      return;
+    }
+
+    snapshot.forEach(item => {
+      const data = item.data();
+      const row = document.createElement("div");
+      row.className = "friend-item";
+
+      const info = document.createElement("div");
+      info.className = "friend-info";
+      info.textContent = "@" + (data.fromUsername || "کاربر آریو") + " برای شما درخواست فرستاده است.";
+
+      const actions = document.createElement("div");
+      actions.className = "friend-actions";
+
+      const accept = document.createElement("button");
+      accept.className = "btn primary";
+      accept.textContent = "قبول";
+
+      const reject = document.createElement("button");
+      reject.className = "btn light";
+      reject.textContent = "رد";
+
+      accept.addEventListener("click", () => updateRequest(item.id, "accepted", accept, reject));
+      reject.addEventListener("click", () => updateRequest(item.id, "rejected", accept, reject));
+
+      actions.append(accept, reject);
+      row.append(info, actions);
+      box.appendChild(row);
+    });
+  }, error => {
+    console.error(error);
+    $("friendRequests").textContent = "بارگذاری درخواست‌ها ناموفق بود.";
+  });
+}
+
+async function updateRequest(id, status, accept, reject) {
+  accept.disabled = true;
+  reject.disabled = true;
+
+  try {
+    await updateDoc(doc(db, "friendRequests", id), {
+      status,
+      updatedAt: serverTimestamp()
+    });
+
+    setFriendsStatus(status === "accepted" ? "درخواست دوستی پذیرفته شد." : "درخواست رد شد.");
+  } catch(error) {
+    console.error(error);
+    setFriendsStatus("تغییر درخواست انجام نشد. قوانین Firestore را بررسی کنید.");
+    accept.disabled = false;
+    reject.disabled = false;
+  }
+}
+
+function listenToFriends() {
+  if (stopFriendsIn) stopFriendsIn();
+  if (stopFriendsOut) stopFriendsOut();
+
+  const incomingQuery = query(
+    collection(db, "friendRequests"),
+    where("toUid", "==", currentUser.uid),
+    where("status", "==", "accepted")
+  );
+
+  const outgoingQuery = query(
+    collection(db, "friendRequests"),
+    where("fromUid", "==", currentUser.uid),
+    where("status", "==", "accepted")
+  );
+
+  let incomingDocs = [];
+  let outgoingDocs = [];
+
+  function renderFriends() {
+    const box = $("friendsList");
+    box.innerHTML = "";
+
+    const all = [
+      ...incomingDocs.map(d => ({
+        username: d.toUsername,
+        otherUsername: d.fromUsername
+      })),
+      ...outgoingDocs.map(d => ({
+        username: d.fromUsername,
+        otherUsername: d.toUsername
+      }))
+    ];
+
+    const unique = [...new Set(all.map(x => x.otherUsername).filter(Boolean))];
+
+    if (!unique.length) {
+      box.textContent = "هنوز دوستی اضافه نکرده‌اید.";
+      return;
+    }
+
+    unique.forEach(username => {
+      const row = document.createElement("div");
+      row.className = "friend-item";
+      row.textContent = "@" + username;
+      box.appendChild(row);
+    });
+  }
+
+  stopFriendsIn = onSnapshot(incomingQuery, snapshot => {
+    incomingDocs = snapshot.docs.map(d => d.data());
+    renderFriends();
+  }, error => {
+    console.error(error);
+    setFriendsStatus("بارگذاری فهرست دوستان با خطا روبه‌رو شد.");
+  });
+
+  stopFriendsOut = onSnapshot(outgoingQuery, snapshot => {
+    outgoingDocs = snapshot.docs.map(d => d.data());
+    renderFriends();
+  }, error => {
+    console.error(error);
+    setFriendsStatus("بارگذاری فهرست دوستان با خطا روبه‌رو شد.");
+  });
+}
+
+function listenToMessages() {
   if (stopMessages) stopMessages();
-  const q = query(collection(db, "messages"), orderBy("createdAt", "desc"), limit(60));
+
+  const q = query(
+    collection(db, "messages"),
+    orderBy("createdAt", "desc"),
+    limit(60)
+  );
+
   stopMessages = onSnapshot(q, snapshot => {
     const box = $("messages");
     box.innerHTML = "";
+
     if (snapshot.empty) {
       box.innerHTML = '<div class="empty">هنوز پیامی نیست.<br>اولین پیام را شما بفرستید 🌷</div>';
       return;
     }
+
     const docs = snapshot.docs.slice().reverse();
+
     for (const item of docs) {
       const data = item.data();
       const mine = data.uid === currentUser.uid;
+
       const bubble = document.createElement("div");
       bubble.className = "msg" + (mine ? " mine" : "");
+
       const who = document.createElement("div");
       who.className = "who";
       who.textContent = mine ? "شما" : (data.name || "دوست آریو");
+
       const body = document.createElement("div");
       body.textContent = data.text || "";
+
       const when = document.createElement("div");
       when.className = "when";
-      when.textContent = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString("fa-IR") : "اکنون";
+      when.textContent = data.createdAt?.toDate
+        ? data.createdAt.toDate().toLocaleString("fa-IR")
+        : "اکنون";
+
       bubble.append(who, body, when);
       box.appendChild(bubble);
     }
+
     box.scrollTop = box.scrollHeight;
   }, error => {
     console.error(error);
-    setStatus("گفت‌وگو هنوز آماده نیست. باید پایگاه داده Firestore را در Firebase فعال و قوانین دسترسی را تنظیم کنید.");
-    $("messages").innerHTML = '<div class="empty">اتصال به بخش گفتگو برقرار نشد.<br>تنظیم Firestore لازم است.</div>';
+    setStatus("اتصال به گفت‌وگو برقرار نشد. تنظیمات Firestore را بررسی کنید.");
+    $("messages").innerHTML = '<div class="empty">اتصال به بخش گفتگو برقرار نشد.</div>';
   });
 }
 
 $("saveName").addEventListener("click", saveProfileName);
+$("saveUsername").addEventListener("click", saveUsername);
+$("searchFriend").addEventListener("click", searchFriend);
+
 $("chatForm").addEventListener("submit", async event => {
   event.preventDefault();
+
   const text = $("chatInput").value.trim();
   if (!text || !currentUser) return;
+
   $("sendBtn").disabled = true;
+
   try {
     await addDoc(collection(db, "messages"), {
       uid: currentUser.uid,
@@ -184,11 +595,12 @@ $("chatForm").addEventListener("submit", async event => {
       text,
       createdAt: serverTimestamp()
     });
+
     $("chatInput").value = "";
     setStatus("");
   } catch(error) {
     console.error(error);
-    setStatus("پیام ارسال نشد. Firestore یا قوانین دسترسی هنوز تنظیم نشده‌اند.");
+    setStatus("پیام ارسال نشد. تنظیمات Firestore را بررسی کنید.");
   } finally {
     $("sendBtn").disabled = false;
   }
@@ -196,6 +608,10 @@ $("chatForm").addEventListener("submit", async event => {
 
 $("logoutBtn").addEventListener("click", async () => {
   if (stopMessages) stopMessages();
+  if (stopRequests) stopRequests();
+  if (stopFriendsIn) stopFriendsIn();
+  if (stopFriendsOut) stopFriendsOut();
+
   await signOut(auth);
   location.href = "./";
 });
@@ -205,13 +621,17 @@ onAuthStateChanged(auth, async user => {
     location.href = "./";
     return;
   }
+
   currentUser = user;
+
   try {
     await loadProfile(user);
     listenToMessages();
+    listenToFriendRequests();
+    listenToFriends();
   } catch(error) {
     console.error(error);
-    setStatus("پروفایل بارگذاری نشد. احتمالاً Firestore هنوز فعال نشده است.");
+    setStatus("پروفایل بارگذاری نشد. تنظیمات Firestore را بررسی کنید.");
   }
 });
 </script>
