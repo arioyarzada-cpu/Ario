@@ -70,8 +70,7 @@ input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;backgr
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,addDoc,query,where,onSnapshot,orderBy,limit,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,addDoc,query,where,onSnapshot,orderBy,limit,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyDKx6nWQH1E8cJtRo9oFh17GVx8ckI_1iU",authDomain:"ario-c3c31.firebaseapp.com",projectId:"ario-c3c31",storageBucket:"ario-c3c31.firebasestorage.app",messagingSenderId:"753782681394",appId:"1:753782681394:web:500fd79c6554ae5bc4312b",measurementId:"G-R6J9L3Y5ZV"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
