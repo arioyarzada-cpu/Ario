@@ -1,108 +1,173 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>Ario - دورهمی</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,sans-serif;
- background:#f4f7fc;
- color:#24334a;
- display:flex;
- justify-content:center;
- align-items:center;
- min-height:100vh;
- padding:20px
-}
-.card{
- width:100%;
- max-width:400px;
- background:white;
- padding:30px 24px;
- border-radius:25px;
- box-shadow:0 10px 35px #dce5f2
-}
-.logo{
- width:75px;height:75px;
- border-radius:24px;
- background:#2878ed;
- color:white;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:35px;
- margin:auto
-}
-h1{text-align:center;color:#2878ed}
-p{text-align:center;color:#718096;line-height:2}
-label{display:block;margin:18px 0 8px}
-input{
- width:100%;
- padding:15px;
- border:1px solid #dce3ed;
- border-radius:12px;
- font-size:16px;
- direction:ltr;
- text-align:left
-}
-button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:12px;
- background:#2878ed;
- color:white;
- font-size:17px;
- margin-top:18px
-}
-#message{
- text-align:center;
- font-size:13px;
- color:#2878ed;
- margin-top:15px
-}
-.footer{text-align:center;font-size:12px;margin-top:25px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Ario | ورود و ثبت‌نام</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#0f172a,#312e81);font-family:Tahoma,Arial,sans-serif;color:#111827}
+    .card{width:min(100%,430px);background:#fff;border-radius:22px;padding:28px;box-shadow:0 20px 60px #0005}
+    .brand{text-align:center;margin-bottom:22px}
+    .brand h1{margin:0;color:#4338ca;font-size:30px}
+    .brand p{margin:8px 0 0;color:#64748b;font-size:14px}
+    .tabs{display:flex;gap:8px;margin:20px 0}
+    .tabs button{flex:1;border:0;border-radius:12px;padding:12px;background:#eef2ff;color:#3730a3;font-weight:bold;cursor:pointer}
+    .tabs button.active{background:#4338ca;color:white}
+    label{display:block;margin:14px 0 7px;font-size:14px;font-weight:bold}
+    input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:11px;font-size:16px;outline:none}
+    input:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f122}
+    .main{width:100%;border:0;border-radius:12px;padding:14px;margin-top:20px;background:#4338ca;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+    .main:disabled{opacity:.6;cursor:wait}
+    #message{margin-top:14px;padding:11px;border-radius:10px;font-size:13px;line-height:1.8;display:none}
+    #message.error{display:block;background:#fef2f2;color:#991b1b}
+    #message.success{display:block;background:#ecfdf5;color:#065f46}
+    #account{display:none;text-align:center;padding:15px 0}
+    #account p{line-height:1.9;overflow-wrap:anywhere}
+    .hint{font-size:12px;color:#64748b;text-align:center;margin-top:16px;line-height:1.8}
+  </style>
 </head>
 <body>
-<div class="card">
- <div class="logo">A</div>
- <h1>به Ario خوش آمدید</h1>
- <p>با دوستانت نزدیک‌تر باش؛
- حتی از راه دور ❤️</p>
+  <main class="card">
+    <header class="brand">
+      <h1>Ario</h1>
+      <p>به برنامه آریو خوش آمدید</p>
+    </header>
 
- <label>ایمیل شما</label>
- <input id="email" type="email"
- placeholder="example@email.com">
+    <section id="authPanel">
+      <div class="tabs">
+        <button id="loginTab" class="active" type="button">ورود</button>
+        <button id="registerTab" type="button">ثبت‌نام</button>
+      </div>
+      <form id="authForm">
+        <label for="email">ایمیل</label>
+        <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+        <label for="password">رمز عبور</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="حداقل ۶ حرف" required>
+        <button id="submitBtn" class="main" type="submit">ورود</button>
+      </form>
+      <div id="message" role="status" aria-live="polite"></div>
+      <p class="hint">برای ثبت‌نام، ایمیل معتبر و رمز عبور حداقل ۶ حرفی وارد کنید.</p>
+    </section>
 
- <label>رمز عبور</label>
- <input id="password" type="password"
- placeholder="رمز عبور">
+    <section id="account">
+      <h2>خوش آمدید 🌷</h2>
+      <p>با این حساب وارد برنامه شده‌اید:</p>
+      <strong id="userEmail"></strong>
+      <button id="logoutBtn" class="main" type="button">خروج از حساب</button>
+    </section>
+  </main>
 
- <button onclick="login()">ورود به دورهمی</button>
- <button onclick="register()"
- style="background:#eaf1ff;color:#2878ed">
- ایجاد حساب کاربری
- </button>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import {
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
- <div id="message"></div>
- <div class="footer">Ario © 2026</div>
-</div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKx6nWQH1E8cJtRo9oFh17GVx8ckI_1iU",
+      authDomain: "ario-c3c31.firebaseapp.com",
+      projectId: "ario-c3c31",
+      storageBucket: "ario-c3c31.firebasestorage.app",
+      messagingSenderId: "753782681394",
+      appId: "1:753782681394:web:500fd79c6554ae5bc4312b",
+      measurementId: "G-R6J9L3Y5ZV"
+    };
 
-<script>
-function login(){
- document.getElementById("message").innerText =
- "برای ورود، ابتدا سرویس حساب کاربری باید فعال شود.";
-}
-function register(){
- document.getElementById("message").innerText =
- "ثبت‌نام به‌زودی با اتصال امن فعال می‌شود.";
-}
-</script>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const authPanel = document.getElementById("authPanel");
+    const accountPanel = document.getElementById("account");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    let mode = "login";
+
+    function showMessage(text, type = "error") {
+      message.textContent = text;
+      message.className = type;
+    }
+    function clearMessage() {
+      message.textContent = "";
+      message.className = "";
+    }
+    function setMode(nextMode) {
+      mode = nextMode;
+      clearMessage();
+      loginTab.classList.toggle("active", mode === "login");
+      registerTab.classList.toggle("active", mode === "register");
+      submitBtn.textContent = mode === "login" ? "ورود" : "ایجاد حساب";
+      passwordInput.autocomplete = mode === "login" ? "current-password" : "new-password";
+    }
+    loginTab.addEventListener("click", () => setMode("login"));
+    registerTab.addEventListener("click", () => setMode("register"));
+
+    function friendlyError(error) {
+      const code = error?.code || "";
+      const messages = {
+        "auth/invalid-email": "آدرس ایمیل معتبر نیست.",
+        "auth/user-not-found": "با این ایمیل حسابی پیدا نشد. ابتدا ثبت‌نام کنید.",
+        "auth/wrong-password": "رمز عبور درست نیست.",
+        "auth/invalid-credential": "ایمیل یا رمز عبور اشتباه است.",
+        "auth/email-already-in-use": "این ایمیل قبلاً ثبت‌نام شده است؛ وارد شوید.",
+        "auth/weak-password": "رمز عبور باید حداقل ۶ حرف باشد.",
+        "auth/too-many-requests": "تلاش‌های زیاد انجام شده؛ کمی بعد دوباره امتحان کنید.",
+        "auth/network-request-failed": "اتصال اینترنت را بررسی کنید.",
+        "auth/operation-not-allowed": "ورود با ایمیل و رمز عبور در Firebase فعال نیست.",
+        "auth/unauthorized-domain": "دامنه سایت در Firebase مجاز نشده است."
+      };
+      return messages[code] || `ورود انجام نشد (${code || "خطای نامشخص"}). لطفاً دوباره تلاش کنید.`;
+    }
+
+    document.getElementById("authForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearMessage();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "لطفاً صبر کنید…";
+      try {
+        if (mode === "register") {
+          await createUserWithEmailAndPassword(auth, email, password);
+          showMessage("حساب شما با موفقیت ساخته شد.", "success");
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          showMessage("ورود موفق بود.", "success");
+        }
+      } catch (error) {
+        showMessage(friendlyError(error), "error");
+        console.error("Firebase Authentication:", error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = mode === "login" ? "ورود" : "ایجاد حساب";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        showMessage("از حساب خارج شدید.", "success");
+      } catch (error) {
+        showMessage(friendlyError(error), "error");
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authPanel.style.display = "none";
+        accountPanel.style.display = "block";
+        document.getElementById("userEmail").textContent = user.email || "کاربر";
+      } else {
+        authPanel.style.display = "block";
+        accountPanel.style.display = "none";
+      }
+    });
+  </script>
 </body>
 </html>
