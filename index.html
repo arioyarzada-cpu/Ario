@@ -135,6 +135,39 @@ body.settings-open{overflow:hidden}
  .settings-overlay{padding:10px}.settings-card{padding:16px;border-radius:21px}
 }
 
+
+/* صفحه گفتگوی اختصاصی: انتخاب دوست، سپس ورود به گفتگوی تمام‌صفحه */
+.chat{display:flex;flex-direction:column;min-height:70vh;overflow:hidden}
+.chathead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.09);min-height:76px}
+.chat-friend-profile{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.chat-friend-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#c7a56a,#80643c);color:#17130d;border:1px solid rgba(255,231,184,.4);font-weight:bold;font-size:19px}
+.chat-friend-avatar img{width:100%;height:100%;object-fit:cover}
+.chat-friend-text{min-width:0}
+.chat-friend-text h2{margin:0 0 3px;font-size:17px;color:#f4ead5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-call-actions{display:flex;align-items:center;gap:9px}
+.chat-call-btn,.chat-back{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(220,190,130,.35);background:rgba(185,154,96,.13);color:#e8d2a4;font-size:21px;cursor:pointer}
+.chat-call-btn:disabled{opacity:.35;cursor:not-allowed}
+.chat-back{display:none;font-size:27px}
+.call-tools{padding:8px 12px}
+.chat .messages{flex:1;min-height:260px;max-height:none;overflow-y:auto;padding:16px}
+.chat .composer{display:flex;gap:10px;padding:12px 14px;border-top:1px solid rgba(255,255,255,.09);background:rgba(8,11,17,.42);position:sticky;bottom:0}
+.chat .composer input{flex:1;min-width:0}
+.chat .composer .btn{min-width:88px}
+@media(max-width:720px){
+ #appView.layout{display:flex;flex-direction:column}
+ #appView .friends-panel,#appView .chat{width:100%;min-width:0}
+ #appView .chat{display:none;min-height:calc(100dvh - 105px);height:calc(100dvh - 105px);border-radius:20px}
+ #appView.chat-open .friends-panel{display:none}
+ #appView.chat-open .chat{display:flex}
+ #appView.chat-open .chat-back{display:grid}
+ #appView .chat .messages{flex:1;min-height:0;max-height:none}
+ #appView .chat .composer{margin-top:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ #appView .chathead{padding:10px 12px;gap:8px;min-height:70px}
+ #appView .chat-friend-avatar{width:42px;height:42px;flex-basis:42px}
+ #appView .chat-call-actions{gap:6px}
+ #appView .chat-call-btn{width:39px;height:39px;flex-basis:39px}
+}
+
 </style>
 
 <meta name="description" content="آریو؛ دورهمی دوستان، گفتگوی خصوصی و تماس صوتی و تصویری">
@@ -184,7 +217,7 @@ body.settings-open{overflow:hidden}
   </section>
  </aside>
 
- <section class="panel">
+ <section class="panel friends-panel">
   <h2 class="section-title">👥 دوستان</h2>
   <div class="field"><label>نام کاربری من</label><div class="row"><input id="usernameInput" maxlength="20" placeholder="مثلاً karim_123"><button id="saveUsername" class="btn primary">ذخیره</button></div><div class="small">۳ تا ۲۰ نویسه؛ حروف انگلیسی، عدد و زیرخط.</div></div>
   <div class="field"><label>جستجوی دوست</label><div class="row"><input id="searchUsername" maxlength="20" placeholder="نام کاربری دوست"><button id="searchFriend" class="btn light">جستجو</button></div><div id="searchResult" class="small"></div></div>
@@ -193,12 +226,15 @@ body.settings-open{overflow:hidden}
  </section>
 
  <section class="panel chat">
-  <div class="chathead"><h2 id="chatTitle">💬 پیام خصوصی</h2><span id="chatPeer" class="small">یک دوست انتخاب کنید</span></div>
+  <div class="chathead">
+   <div class="chat-friend-profile"><div id="chatFriendAvatar" class="chat-friend-avatar">؟</div><div class="chat-friend-text"><h2 id="chatTitle">پیام خصوصی</h2><span id="chatPeer" class="small">یک دوست انتخاب کنید</span></div></div>
+   <button id="backToFriends" class="chat-back" type="button" aria-label="بازگشت به دوستان">‹</button>
+   <div class="chat-call-actions"><button id="voiceCall" class="chat-call-btn" type="button" disabled aria-label="تماس صوتی" title="تماس صوتی">☎</button><button id="videoCall" class="chat-call-btn" type="button" disabled aria-label="تماس تصویری" title="تماس تصویری">▣</button><button id="hangup" class="btn danger hidden">پایان</button></div>
+  </div>
   <div id="messages" class="messages"><div class="empty">برای شروع گفتگو، یکی از دوستان را انتخاب کنید.</div></div>
   <div class="status" id="chatStatus"></div>
   <form id="chatForm" class="composer"><input id="chatInput" maxlength="2000" placeholder="پیام خصوصی بنویسید…" autocomplete="off" disabled required><button id="sendBtn" class="btn primary" disabled>ارسال</button></form>
-  <div class="panel" style="border:0;border-radius:0;border-top:1px solid #e2e8f0;box-shadow:none">
-   <div class="row"><button id="voiceCall" class="btn light" disabled>📞 تماس صوتی</button><button id="videoCall" class="btn light" disabled>🎥 تماس تصویری</button><button id="hangup" class="btn danger hidden">پایان تماس</button></div>
+  <div class="call-tools">
    <div id="incomingCall" class="callbox hidden"><div id="incomingText" style="text-align:center;font-weight:bold">تماس ورودی</div><div class="call-actions"><div class="call-action-item"><button id="answerCall" class="call-circle call-answer" type="button" aria-label="پاسخ به تماس" title="پاسخ به تماس">📞</button><div class="call-circle-label">پاسخ</div></div><div class="call-action-item"><button id="declineCall" class="call-circle call-decline" type="button" aria-label="رد تماس" title="رد تماس">✕</button><div class="call-circle-label">رد تماس</div></div></div></div>
    <div id="callBox" class="callbox hidden"><div id="callStatus" class="small"></div><audio id="remoteAudio" autoplay playsinline></audio><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video></div>
   </div>
@@ -435,8 +471,17 @@ function listenFriends(){
  stopFns.push(onSnapshot(acceptedIn,s=>{a=s.docs.map(d=>d.data());draw()},e=>say("chatStatus","خطای دوستان: "+e.message)));
  stopFns.push(onSnapshot(acceptedOut,s=>{b=s.docs.map(d=>d.data());draw()},e=>say("chatStatus","خطای دوستان: "+e.message)));
 }
+$("backToFriends").onclick=()=>{$("appView").classList.remove("chat-open")};
+
 async function openChat(friend){
  activeFriend={...friend,...(friendProfiles[friend.uid]||{})};activeChatId=chatId(user.uid,friend.uid);
+ $("appView").classList.add("chat-open");
+ const friendName=activeFriend.displayName||activeFriend.name||activeFriend.username||"دوست";
+ $("chatTitle").textContent=friendName;
+ $("chatPeer").textContent=activeFriend.username?"@"+activeFriend.username:"";
+ const friendAvatar=$("chatFriendAvatar");friendAvatar.innerHTML="";
+ if(activeFriend.avatarData){const photo=document.createElement("img");photo.src=activeFriend.avatarData;photo.alt="";friendAvatar.append(photo)}
+ else friendAvatar.textContent=(friendName.trim().charAt(0)||"؟").toUpperCase();
  try{
   const chatRef=doc(db,"chats",activeChatId);
   await setDoc(chatRef,{members:[user.uid,friend.uid].sort(),updatedAt:serverTimestamp()},{merge:true});
