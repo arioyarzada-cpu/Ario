@@ -156,6 +156,28 @@ body.settings-open{overflow:hidden}
 .restore-call{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 16px);left:50%;transform:translateX(-50%);z-index:9998;border:1px solid rgba(220,190,130,.4);border-radius:24px;padding:12px 20px;background:linear-gradient(135deg,#d9bd82,#9f7d43);color:#17130c;font-weight:bold;box-shadow:0 8px 28px #0008}
 @media(max-width:480px){.call-screen{padding-left:16px;padding-right:16px}.call-control{width:62px;height:62px}.call-end{width:74px;height:74px}.voice-avatar{width:138px;height:138px}}
 
+
+/* گفتگوی تمام‌صفحه؛ هدر گفتگو فقط اطلاعات دوست و دکمه‌های تماس را نشان می‌دهد */
+.chathead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;min-height:76px;background:rgba(20,21,25,.98);border-bottom:1px solid rgba(220,190,130,.18)}
+.chat-friend-head{display:flex;align-items:center;gap:9px;min-width:0;direction:rtl}
+.chat-friend-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#d9bd82,#80653b);color:#17130c;font-size:18px;font-weight:bold;border:1px solid rgba(230,205,150,.7)}
+.chat-friend-avatar img{width:100%;height:100%;object-fit:cover}
+.chat-friend-meta{min-width:0}.chat-friend-meta h2{margin:0 0 3px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-friend-meta .small{color:#aaa}
+.chat-back-friends{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid #555;background:#292929;color:#f4dfb6;font-size:19px;cursor:pointer}
+.chat-call-actions{display:flex;align-items:center;gap:9px;direction:ltr;margin-left:auto}
+.chat-call-btn{width:43px;height:43px;flex:0 0 43px;border-radius:50%;border:1px solid rgba(220,190,130,.5);background:linear-gradient(145deg,rgba(190,158,99,.24),rgba(255,255,255,.06));color:#f3dfb8;font-size:20px;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #0005}
+.chat-call-btn:disabled{opacity:.45;cursor:not-allowed}
+body.chat-open{overflow:hidden}
+body.chat-open>.top{display:none!important}
+body.chat-open #appView{position:fixed;inset:0;z-index:500;display:block!important;width:100%;height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden}
+body.chat-open #friendsPanel{display:none!important}
+body.chat-open #chatPanel.chat{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;border:0;border-radius:0;display:flex!important;overflow:hidden;padding:0}
+body.chat-open #chatPanel .chathead{flex:0 0 auto;padding-top:calc(env(safe-area-inset-top) + 10px)}
+body.chat-open #chatPanel .messages{flex:1;min-height:0;max-height:none;overflow-y:auto;padding-bottom:18px}
+body.chat-open #chatPanel .composer{flex:0 0 auto;padding-bottom:calc(env(safe-area-inset-bottom) + 12px);background:#171717}
+body.chat-open #chatPanel>.panel{flex:0 0 auto}
+@media(max-width:480px){.chathead{padding-left:12px;padding-right:12px}.chat-friend-avatar{width:40px;height:40px;flex-basis:40px}.chat-call-btn{width:40px;height:40px;flex-basis:40px}.chat-call-actions{gap:7px}}
+
 </style>
 
 <meta name="description" content="آریو؛ دورهمی دوستان، گفتگوی خصوصی و تماس صوتی و تصویری">
@@ -214,12 +236,18 @@ body.settings-open{overflow:hidden}
  </section>
 
  <section id="chatPanel" class="panel chat hidden">
-  <div class="chathead"><button id="backToFriends" class="btn light" type="button" aria-label="بازگشت به دوستان">← دوستان</button><div style="min-width:0;flex:1"><h2 id="chatTitle">💬 گفتگوی خصوصی</h2><span id="chatPeer" class="small"></span></div></div>
+  <div class="chathead">
+   <div class="chat-friend-head">
+    <button id="backToFriends" class="chat-back-friends" type="button" aria-label="بازگشت به دوستان" title="بازگشت به دوستان">→</button>
+    <div id="chatFriendAvatar" class="chat-friend-avatar">د</div>
+    <div class="chat-friend-meta"><h2 id="chatTitle">گفتگو</h2><span id="chatPeer" class="small"></span></div>
+   </div>
+   <div class="chat-call-actions"><button id="voiceCall" class="chat-call-btn" type="button" disabled aria-label="تماس صوتی" title="تماس صوتی">📞</button><button id="videoCall" class="chat-call-btn" type="button" disabled aria-label="تماس تصویری" title="تماس تصویری">🎥</button></div>
+  </div>
   <div id="messages" class="messages"><div class="empty">برای شروع گفتگو، یکی از دوستان را انتخاب کنید.</div></div>
   <div class="status" id="chatStatus"></div>
   <form id="chatForm" class="composer"><input id="chatInput" maxlength="2000" placeholder="پیام خصوصی بنویسید…" autocomplete="off" disabled required><button id="sendBtn" class="btn primary" disabled>ارسال</button></form>
-  <div class="panel" style="border:0;border-radius:0;border-top:1px solid #e2e8f0;box-shadow:none">
-   <div class="row"><button id="voiceCall" class="btn light" disabled>📞 تماس صوتی</button><button id="videoCall" class="btn light" disabled>🎥 تماس تصویری</button></div>
+  <div class="panel" style="border:0;border-radius:0;border-top:1px solid #303030;box-shadow:none">
    <div id="incomingCall" class="callbox hidden"><div id="incomingText" style="text-align:center;font-weight:bold">تماس ورودی</div><div class="call-actions"><div class="call-action-item"><button id="answerCall" class="call-circle call-answer" type="button" aria-label="پاسخ به تماس" title="پاسخ به تماس">📞</button><div class="call-circle-label">پاسخ</div></div><div class="call-action-item"><button id="declineCall" class="call-circle call-decline" type="button" aria-label="رد تماس" title="رد تماس">✕</button><div class="call-circle-label">رد تماس</div></div></div></div>
    <div id="callBox" class="call-screen hidden" aria-label="صفحه تماس">
     <div class="call-screen-top"><button id="callBackToChat" class="call-back" type="button" aria-label="بازگشت به گفتگو" title="بازگشت به گفتگو">↩</button><div class="call-top-center"><div id="callTimer" class="call-timer">00:00</div><div id="callScreenName" class="call-screen-name">تماس آریو</div></div><span class="call-top-spacer"></span></div>
@@ -340,7 +368,7 @@ function escInitial(v){return (v||"A").trim().slice(0,1).toUpperCase()}
 function stopFriendChatListeners(){friendChatUnsubs.forEach(f=>{try{f()}catch(e){}});friendChatUnsubs=[];friendMessageUnsubs.forEach(f=>{try{f()}catch(e){}});friendMessageUnsubs=[];friendPresenceUnsubs.forEach(f=>{try{f()}catch(e){}});friendPresenceUnsubs=[];unreadCounts={};messageInitialSnapshots={};latestMessages={};friendProfiles={}}
 function stopListeners(){stopFns.forEach(f=>f&&f());stopFns=[];if(stopChat){stopChat();stopChat=null}if(incomingUnsub){incomingUnsub();incomingUnsub=null}stopFriendChatListeners()}
 function showAuth(){$("authView").classList.remove("hidden");$("appView").classList.add("hidden")}
-function showApp(){$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("friendsPanel").classList.remove("hidden");$("chatPanel").classList.add("hidden")}
+function showApp(){document.body.classList.remove("chat-open");$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("friendsPanel").classList.remove("hidden");$("chatPanel").classList.add("hidden")}
 function authMessage(t){say("authStatus",t)}
 function openSettings(){
  $("settingsPanel").classList.remove("hidden");
@@ -477,9 +505,11 @@ async function openChat(friend){
   await setDoc(chatRef,{members:[user.uid,friend.uid].sort(),updatedAt:serverTimestamp()},{merge:true});
   await updateDoc(chatRef,{[`unreadCounts.${user.uid}`]:0});
   unreadCounts[friend.uid]=0;
-  $("friendsPanel").classList.add("hidden");$("chatPanel").classList.remove("hidden");
+  $("friendsPanel").classList.add("hidden");$("chatPanel").classList.remove("hidden");document.body.classList.add("chat-open");
   if(stopChat)stopChat();
-  $("chatTitle").textContent="💬 گفتگوی خصوصی";$("chatPeer").textContent="@"+friend.username;
+  const peerProfile=friendProfiles[friend.uid]||friend;
+  $("chatTitle").textContent=peerProfile.displayName||friend.displayName||friend.username||"دوست آریو";$("chatPeer").textContent="@"+(friend.username||"");
+  const peerAvatar=$("chatFriendAvatar");peerAvatar.innerHTML="";if(peerProfile.avatarData){const img=document.createElement("img");img.src=peerProfile.avatarData;img.alt="";peerAvatar.append(img)}else peerAvatar.textContent=escInitial(peerProfile.displayName||friend.username||"د");
   $("chatInput").disabled=false;$("sendBtn").disabled=false;$("voiceCall").disabled=false;$("videoCall").disabled=false;
   const q=query(collection(db,"chats",activeChatId,"messages"),orderBy("createdAt","asc"),limit(100));
   let firstSnapshot=true;
@@ -492,7 +522,7 @@ async function openChat(friend){
   },e=>say("chatStatus","خطای پیام خصوصی: "+e.message));
  }catch(e){say("chatStatus","بازکردن گفتگو ناموفق بود: "+e.message)}
 }
-$("backToFriends").onclick=()=>{$("chatPanel").classList.add("hidden");$("friendsPanel").classList.remove("hidden")};
+$("backToFriends").onclick=()=>{$("chatPanel").classList.add("hidden");$("friendsPanel").classList.remove("hidden");document.body.classList.remove("chat-open")};
 $("chatForm").onsubmit=async e=>{
  e.preventDefault();const text=$("chatInput").value.trim();if(!text||!activeChatId||!activeFriend)return;
  $("sendBtn").disabled=true;
