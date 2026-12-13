@@ -18,7 +18,11 @@ input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;backgr
 .btn{border:0;border-radius:10px;padding:10px 13px;cursor:pointer;font-weight:bold}.btn:disabled{opacity:.55;cursor:not-allowed}.primary{background:#4338ca;color:white}.light{background:#eef2ff;color:#3730a3}.danger{background:#fff1f2;color:#be123c}.wide{width:100%;margin-top:8px}
 .section-title{font-size:17px;margin:0 0 12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#eef2ff;color:#3730a3}.tab.active{background:#4338ca;color:white}
 .row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:13px}.item:last-child{border-bottom:0}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{font-size:12px;padding:8px}
-.chat{padding:0;min-height:570px;display:flex;flex-direction:column;overflow:hidden}.chathead{padding:16px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;align-items:center}.chathead h2{margin:0;font-size:17px}.messages{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:280px;max-height:430px;overflow:auto}.msg{max-width:84%;background:#f1f5f9;border-radius:13px 13px 4px 13px;padding:9px 11px;align-self:flex-start;overflow-wrap:anywhere;line-height:1.7}.msg.mine{align-self:flex-end;background:#e0e7ff;border-radius:13px 13px 13px 4px}.who{font-size:11px;color:#4338ca;font-weight:bold}.when{font-size:10px;color:#64748b;margin-top:3px}.composer{padding:12px;border-top:1px solid #e2e8f0;display:flex;gap:8px}.composer input{flex:1;min-width:0}.status{font-size:11px;color:#64748b;padding:0 15px 10px;line-height:1.8}.empty{text-align:center;color:#64748b;font-size:13px;margin:auto;line-height:2}.hidden{display:none!important}.authwrap{max-width:430px;margin:35px auto;padding:0 14px}.authbox{background:#fff;border-radius:18px;padding:22px;border:1px solid #e2e8f0}.authbox h2{margin-top:0}.authswitch{display:flex;gap:8px;margin-bottom:12px}.callbox{padding:12px;background:#f8fafc;border-radius:12px;margin-top:12px}.call-actions{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:16px}.call-circle{width:62px;height:62px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 5px 14px #0f172a24;transition:transform .15s,filter .15s}.call-circle:active{transform:scale(.94)}.call-circle:disabled{opacity:.55;cursor:not-allowed}.call-answer{background:#16a34a}.call-decline{background:#e11d48}.call-circle-label{font-size:11px;color:#475569;text-align:center;margin-top:5px}.call-action-item{display:flex;flex-direction:column;align-items:center}.callbox video{width:100%;max-height:220px;background:#0f172a;border-radius:10px;margin-top:8px}.small{font-size:11px;color:#64748b;line-height:1.8}.unread-badge{display:inline-flex;min-width:21px;height:21px;padding:0 6px;align-items:center;justify-content:center;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:bold;margin-right:6px}
+.chat{padding:0;min-height:570px;display:flex;flex-direction:column;overflow:hidden}.chathead{padding:16px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;align-items:center}.chathead h2{margin:0;font-size:17px}.messages{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:280px;max-height:430px;overflow:auto}.msg{max-width:84%;background:#f1f5f9;border-radius:13px 13px 4px 13px;padding:9px 11px;align-self:flex-start;overflow-wrap:anywhere;line-height:1.7}.msg.mine{align-self:flex-end;background:#e0e7ff;border-radius:13px 13px 13px 4px}.who{font-size:11px;color:#4338ca;font-weight:bold}.when{font-size:10px;color:#64748b;margin-top:3px}.composer{padding:12px;border-top:1px solid #e2e8f0;display:flex;gap:8px}.composer input{flex:1;min-width:0}.status{font-size:11px;color:#64748b;padding:0 15px 10px;line-height:1.8}.empty{text-align:center;color:#64748b;font-size:13px;margin:auto;line-height:2}.hidden{display:none!important}
+#chatPanel.chat{min-height:calc(100dvh - 105px);width:100%;}
+#chatPanel .messages{flex:1;min-height:42vh;max-height:none;}
+#chatPanel .chathead{position:sticky;top:0;background:rgba(25,27,32,.98);z-index:2;}
+#backToFriends{white-space:nowrap;flex:0 0 auto;}.authwrap{max-width:430px;margin:35px auto;padding:0 14px}.authbox{background:#fff;border-radius:18px;padding:22px;border:1px solid #e2e8f0}.authbox h2{margin-top:0}.authswitch{display:flex;gap:8px;margin-bottom:12px}.callbox{padding:12px;background:#f8fafc;border-radius:12px;margin-top:12px}.call-actions{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:16px}.call-circle{width:62px;height:62px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 5px 14px #0f172a24;transition:transform .15s,filter .15s}.call-circle:active{transform:scale(.94)}.call-circle:disabled{opacity:.55;cursor:not-allowed}.call-answer{background:#16a34a}.call-decline{background:#e11d48}.call-circle-label{font-size:11px;color:#475569;text-align:center;margin-top:5px}.call-action-item{display:flex;flex-direction:column;align-items:center}.callbox video{width:100%;max-height:220px;background:#0f172a;border-radius:10px;margin-top:8px}.small{font-size:11px;color:#64748b;line-height:1.8}.unread-badge{display:inline-flex;min-width:21px;height:21px;padding:0 6px;align-items:center;justify-content:center;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:bold;margin-right:6px}
 @media(max-width:720px){.layout{grid-template-columns:1fr;margin:12px auto}.profile{position:static}.chat{min-height:62vh}.messages{max-height:45vh}.top{padding:14px}.profile .avatar{margin-left:auto;margin-right:auto}}
 
 /* طراحی تاریک و فهرست گفتگوها، مطابق نمونه ارسالی */
@@ -201,7 +205,7 @@ body.settings-open{overflow:hidden}
   </section>
  </aside>
 
- <section class="panel">
+ <section id="friendsPanel" class="panel">
   <h2 class="section-title">👥 دوستان</h2>
   <div class="field"><label>نام کاربری من</label><div class="row"><input id="usernameInput" maxlength="20" placeholder="مثلاً karim_123"><button id="saveUsername" class="btn primary">ذخیره</button></div><div class="small">۳ تا ۲۰ نویسه؛ حروف انگلیسی، عدد و زیرخط.</div></div>
   <div class="field"><label>جستجوی دوست</label><div class="row"><input id="searchUsername" maxlength="20" placeholder="نام کاربری دوست"><button id="searchFriend" class="btn light">جستجو</button></div><div id="searchResult" class="small"></div></div>
@@ -209,8 +213,8 @@ body.settings-open{overflow:hidden}
   <h3>فهرست دوستان</h3><div id="friendsList" class="small">در حال بارگذاری…</div>
  </section>
 
- <section class="panel chat">
-  <div class="chathead"><h2 id="chatTitle">💬 پیام خصوصی</h2><span id="chatPeer" class="small">یک دوست انتخاب کنید</span></div>
+ <section id="chatPanel" class="panel chat hidden">
+  <div class="chathead"><button id="backToFriends" class="btn light" type="button" aria-label="بازگشت به دوستان">← دوستان</button><div style="min-width:0;flex:1"><h2 id="chatTitle">💬 گفتگوی خصوصی</h2><span id="chatPeer" class="small"></span></div></div>
   <div id="messages" class="messages"><div class="empty">برای شروع گفتگو، یکی از دوستان را انتخاب کنید.</div></div>
   <div class="status" id="chatStatus"></div>
   <form id="chatForm" class="composer"><input id="chatInput" maxlength="2000" placeholder="پیام خصوصی بنویسید…" autocomplete="off" disabled required><button id="sendBtn" class="btn primary" disabled>ارسال</button></form>
@@ -336,7 +340,7 @@ function escInitial(v){return (v||"A").trim().slice(0,1).toUpperCase()}
 function stopFriendChatListeners(){friendChatUnsubs.forEach(f=>{try{f()}catch(e){}});friendChatUnsubs=[];friendMessageUnsubs.forEach(f=>{try{f()}catch(e){}});friendMessageUnsubs=[];friendPresenceUnsubs.forEach(f=>{try{f()}catch(e){}});friendPresenceUnsubs=[];unreadCounts={};messageInitialSnapshots={};latestMessages={};friendProfiles={}}
 function stopListeners(){stopFns.forEach(f=>f&&f());stopFns=[];if(stopChat){stopChat();stopChat=null}if(incomingUnsub){incomingUnsub();incomingUnsub=null}stopFriendChatListeners()}
 function showAuth(){$("authView").classList.remove("hidden");$("appView").classList.add("hidden")}
-function showApp(){$("authView").classList.add("hidden");$("appView").classList.remove("hidden")}
+function showApp(){$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("friendsPanel").classList.remove("hidden");$("chatPanel").classList.add("hidden")}
 function authMessage(t){say("authStatus",t)}
 function openSettings(){
  $("settingsPanel").classList.remove("hidden");
@@ -473,6 +477,7 @@ async function openChat(friend){
   await setDoc(chatRef,{members:[user.uid,friend.uid].sort(),updatedAt:serverTimestamp()},{merge:true});
   await updateDoc(chatRef,{[`unreadCounts.${user.uid}`]:0});
   unreadCounts[friend.uid]=0;
+  $("friendsPanel").classList.add("hidden");$("chatPanel").classList.remove("hidden");
   if(stopChat)stopChat();
   $("chatTitle").textContent="💬 گفتگوی خصوصی";$("chatPeer").textContent="@"+friend.username;
   $("chatInput").disabled=false;$("sendBtn").disabled=false;$("voiceCall").disabled=false;$("videoCall").disabled=false;
@@ -487,6 +492,7 @@ async function openChat(friend){
   },e=>say("chatStatus","خطای پیام خصوصی: "+e.message));
  }catch(e){say("chatStatus","بازکردن گفتگو ناموفق بود: "+e.message)}
 }
+$("backToFriends").onclick=()=>{$("chatPanel").classList.add("hidden");$("friendsPanel").classList.remove("hidden")};
 $("chatForm").onsubmit=async e=>{
  e.preventDefault();const text=$("chatInput").value.trim();if(!text||!activeChatId||!activeFriend)return;
  $("sendBtn").disabled=true;
