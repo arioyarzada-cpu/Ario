@@ -152,9 +152,9 @@ body.settings-open{overflow:hidden}
 .call-status{position:relative;z-index:3;margin-top:auto;margin-bottom:16px;text-align:center;font-size:12px;color:#ddd;min-height:18px;text-shadow:0 1px 5px #000}
 .call-controls{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:clamp(22px,9vw,44px);width:100%;padding:12px 0 5px}
 .call-control{width:66px;height:66px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.13);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 8px 25px #0006;backdrop-filter:blur(12px);cursor:pointer}
-.call-control span{font-size:24px;line-height:1}.call-control small{font-size:9px;color:#eee}.call-control.active{background:rgba(190,150,76,.38);border-color:#d6b879}.call-control.off{background:rgba(190,45,58,.42);border-color:#e66a73}.call-end{background:#d52e43;border:0;width:72px;height:72px;transform:rotate(135deg)}.call-end span{transform:rotate(-135deg)}.call-end small{transform:rotate(-135deg)}
+.call-control span{font-size:24px;line-height:1}.call-control small{font-size:9px;color:#eee}.call-control.active{background:rgba(190,150,76,.38);border-color:#d6b879}.call-control.off{background:rgba(190,45,58,.42);border-color:#e66a73}.call-end{background:#e3263f;border:2px solid rgba(255,255,255,.35);width:76px;height:76px;transform:none;position:relative;z-index:10;box-shadow:0 0 0 7px rgba(227,38,63,.18),0 10px 30px #0009}.call-end span{transform:rotate(135deg);font-size:30px;color:#fff}.call-end small{transform:none;color:#fff;font-size:10px;font-weight:bold}
 .restore-call{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 16px);left:50%;transform:translateX(-50%);z-index:9998;border:1px solid rgba(220,190,130,.4);border-radius:24px;padding:12px 20px;background:linear-gradient(135deg,#d9bd82,#9f7d43);color:#17130c;font-weight:bold;box-shadow:0 8px 28px #0008}
-@media(max-width:480px){.call-screen{padding-left:16px;padding-right:16px}.call-control{width:62px;height:62px}.call-end{width:70px;height:70px}.voice-avatar{width:138px;height:138px}}
+@media(max-width:480px){.call-screen{padding-left:16px;padding-right:16px}.call-control{width:62px;height:62px}.call-end{width:74px;height:74px}.voice-avatar{width:138px;height:138px}}
 
 </style>
 
@@ -531,7 +531,10 @@ async function beginCall(video){
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){say("chatStatus","برای تماس باید برنامه از آدرس HTTPS باز شود.");return}
  callStarting=true;$("voiceCall").disabled=true;$("videoCall").disabled=true;
  try{
-  await stopCall();callStarting=true;localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!video});pc=new RTCPeerConnection(rtcConfig);const thisPc=pc;localStream.getTracks().forEach(track=>thisPc.addTrack(track,localStream));$("localVideo").srcObject=video?localStream:null;
+  await stopCall();callStarting=true;
+  openCallScreen(video,activeFriend.displayName||activeFriend.name||activeFriend.username||"دوست آریو");
+  say("callStatus",video?"در حال آماده‌سازی تماس تصویری…":"در حال آماده‌سازی تماس صوتی…");
+  localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!video});pc=new RTCPeerConnection(rtcConfig);const thisPc=pc;localStream.getTracks().forEach(track=>thisPc.addTrack(track,localStream));$("localVideo").srcObject=video?localStream:null;
   thisPc.ontrack=async e=>{const stream=e.streams[0];if(video){$("remoteVideo").srcObject=stream;try{await $("remoteVideo").play()}catch(err){say("callStatus","برای شنیدن/دیدن تماس، پخش رسانه را لمس کنید.")}}else{$("remoteAudio").srcObject=stream;try{await $("remoteAudio").play()}catch(err){say("callStatus","برای شنیدن صدا، صفحه را لمس کنید.")}}};
   const callRef=doc(collection(db,"calls"));activeCallId=callRef.id;const offer=await thisPc.createOffer();
   await setDoc(callRef,{callerId:user.uid,calleeId:activeFriend.uid,callerName:profile.displayName||"کاربر آریو",video:!!video,status:"ringing",offer:{type:offer.type,sdp:offer.sdp},createdAt:serverTimestamp()});
